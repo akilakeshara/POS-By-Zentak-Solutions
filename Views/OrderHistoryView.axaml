@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PosApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+             x:Class="PosApp.Views.OrderHistoryView"
+             x:DataType="vm:OrderHistoryViewModel">
+             
+    <Grid ColumnDefinitions="2*, 1*" Margin="15">
+        <!-- Left Side: Order List -->
+        <Border Grid.Column="0" Background="#232332" CornerRadius="12" Margin="0,0,15,0" BoxShadow="0 8 20 0 #15000000">
+            <Grid RowDefinitions="Auto, *">
+                <TextBlock Grid.Row="0" Text="{Binding Title}" FontSize="24" FontWeight="Bold" Foreground="#E0E0E0" Margin="20,20,20,10"/>
+                
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}" 
+                          AutoGenerateColumns="False" IsReadOnly="True" Margin="10"
+                          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                          Background="Transparent" RowBackground="#232332">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Order ID" Binding="{Binding Id}" />
+                        <DataGridTextColumn Header="Date &amp; Time" Binding="{Binding OrderDate, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Width="*" />
+                        <DataGridTextColumn Header="Total Amount" Binding="{Binding TotalAmount, StringFormat='{}{0:C}'}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Right Side: Receipt Detail -->
+        <Border Grid.Column="1" Background="#232332" CornerRadius="12" BoxShadow="0 8 20 0 #15000000" Padding="20">
+            <Grid RowDefinitions="*, Auto" IsVisible="{Binding SelectedOrder, Converter={x:Static ObjectConverters.IsNotNull}}">
+                
+                <!-- The Printable Receipt Area -->
+                <ScrollViewer Grid.Row="0">
+                    <Border Name="ReceiptBorder" Background="#FFFFFF" CornerRadius="4" Padding="30" Margin="0,0,0,20" BoxShadow="0 4 15 0 #33000000">
+                        <StackPanel>
+                            <!-- Header -->
+                            <StackPanel HorizontalAlignment="Center" Margin="0,0,0,25">
+                                <TextBlock Text="🏪" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                                <TextBlock Text="{Binding StoreName}" FontSize="24" FontWeight="Black" Foreground="#111111" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                                <TextBlock Text="Receipt" FontSize="16" Foreground="#555555" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            
+                            <!-- Meta -->
+                            <Grid ColumnDefinitions="Auto, *" Margin="0,0,0,15">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Date:" FontSize="12" Foreground="#888888"/>
+                                    <TextBlock Text="{Binding SelectedOrder.OrderDate, StringFormat='{}{0:yyyy-MM-dd}'}" FontSize="13" Foreground="#333333" FontWeight="SemiBold"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                    <TextBlock Text="Time:" FontSize="12" Foreground="#888888" HorizontalAlignment="Right"/>
+                                    <TextBlock Text="{Binding SelectedOrder.OrderDate, StringFormat='{}{0:HH:mm}'}" FontSize="13" Foreground="#333333" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                </StackPanel>
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="Auto, *" Margin="0,0,0,15">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Order ID:" FontSize="12" Foreground="#888888"/>
+                                    <TextBlock Text="{Binding SelectedOrder.Id, StringFormat='#{0}'}" FontSize="13" Foreground="#333333" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Grid>
+                            
+                            <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,2" Margin="0,0,0,15" />
+
+                            <!-- Items -->
+                            <ItemsControl ItemsSource="{Binding SelectedOrder.OrderItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="2*, 1*, 1*" Margin="0,5">
+                                            <TextBlock Grid.Column="0" Text="{Binding Product.Name}" Foreground="#222222" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat='{}x{0}'}" Foreground="#555555" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Subtotal, StringFormat='{}{0:C}'}" Foreground="#222222" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,2" Margin="0,15,0,15" />
+
+                            <!-- Totals -->
+                            <Grid RowDefinitions="Auto, Auto, Auto, Auto">
+                                <Grid Grid.Row="0" ColumnDefinitions="*, *" Margin="0,0,0,5">
+                                    <TextBlock Grid.Column="0" Text="Payment Method" FontSize="14" Foreground="#666666"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding SelectedOrder.PaymentMethod}" FontSize="14" Foreground="#111111" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                </Grid>
+                                
+                                <Grid Grid.Row="1" ColumnDefinitions="*, *" Margin="0,0,0,5" IsVisible="{Binding SelectedOrder.DiscountAmount, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                    <TextBlock Grid.Column="0" Text="Discount" FontSize="14" Foreground="#666666"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding SelectedOrder.DiscountAmount, StringFormat='-{0:C}'}" FontSize="14" Foreground="#FF3B30" HorizontalAlignment="Right" FontWeight="Bold"/>
+                                </Grid>
+                                
+                                <Grid Grid.Row="2" ColumnDefinitions="*, *" Margin="0,10,0,0">
+                                    <TextBlock Grid.Column="0" Text="TOTAL" FontSize="20" FontWeight="Black" Foreground="#111111"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding SelectedOrder.TotalAmount, StringFormat='{}{0:C}'}" FontSize="20" FontWeight="Black" Foreground="#111111" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Grid>
+
+                            <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,2" Margin="0,20,0,20" />
+                            
+                            <!-- Footer -->
+                            <TextBlock Text="{Binding ReceiptFooter}" FontSize="12" Foreground="#888888" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+
+                <!-- Actions -->
+                <Button Grid.Row="1" Command="{Binding PrintReceiptCommand}" CommandParameter="{Binding #ReceiptBorder}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="8" Padding="15">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Color="#007AFF" Offset="0"/>
+                            <GradientStop Color="#00C6FF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <TextBlock Text="Print Receipt" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                </Button>
+            </Grid>
+            
+            <!-- Empty State -->
+            <!-- We could put an overlay here when SelectedOrder is null, but we'll let IsVisible handle it for now -->
+        </Border>
+    </Grid>
+</UserControl>

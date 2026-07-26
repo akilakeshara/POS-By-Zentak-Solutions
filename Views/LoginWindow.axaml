@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:PosApp.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="PosApp.Views.LoginWindow"
+        x:DataType="vm:LoginViewModel"
+        Width="500" Height="600"
+        WindowStartupLocation="CenterScreen"
+        Title="PosApp - Login"
+        ExtendClientAreaToDecorationsHint="True">
+        
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#09090E" Offset="0" />
+            <GradientStop Color="#12121C" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Background="#1E1E2C" CornerRadius="16" Padding="40" BoxShadow="0 15 30 0 #40000000" Width="400">
+            <StackPanel Spacing="25">
+                <!-- Logo/Title -->
+                <StackPanel HorizontalAlignment="Center" Spacing="10" Margin="0,0,0,10">
+                    <TextBlock Text="🔒" FontSize="48" HorizontalAlignment="Center"/>
+                    <TextBlock Text="ZENTAK POS" FontSize="28" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Enter your credentials to continue" FontSize="14" Foreground="#888888" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Error Message -->
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF453A" FontWeight="SemiBold" TextAlignment="Center" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                <!-- Inputs -->
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Username" Foreground="#A0A0A0" FontWeight="Medium"/>
+                    <TextBox Text="{Binding Username}" PlaceholderText="admin" Background="#2A2A3A" BorderThickness="0" CornerRadius="8" Padding="15" FontSize="16"/>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Password" Foreground="#A0A0A0" FontWeight="Medium"/>
+                    <TextBox Text="{Binding Password}" PlaceholderText="••••••••" PasswordChar="•" Background="#2A2A3A" BorderThickness="0" CornerRadius="8" Padding="15" FontSize="16">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding LoginCommand}" CommandParameter="{Binding $parent[Window]}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </StackPanel>
+
+                <!-- Login Button -->
+                <Button Command="{Binding LoginCommand}" CommandParameter="{Binding $parent[Window]}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" CornerRadius="8" Padding="20" Margin="0,10,0,0">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Color="#4DA8DA" Offset="0"/>
+                            <GradientStop Color="#8E2DE2" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                    <TextBlock Text="Sign In" Foreground="White" FontWeight="Bold" FontSize="18"/>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PosApp.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+        x:Class="PosApp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="PosApp - Point of Sale"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#09090E" Offset="0" />
+            <GradientStop Color="#12121C" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid Margin="0,30,0,0">
+        <ui:FANavigationView PaneDisplayMode="Left"
+                           IsSettingsVisible="{Binding IsAdmin}"
+                           IsBackButtonVisible="False"
+                           SelectionChanged="OnSelectionChanged"
+                           Name="NavView">
+            <ui:FANavigationView.MenuItems>
+                <ui:FANavigationViewItem Content="Dashboard" Tag="DashboardViewModel" IconSource="Home" />
+                <ui:FANavigationViewItem Content="Point of Sale" Tag="PosViewModel" IconSource="Shop" />
+                <ui:FANavigationViewItem Content="Inventory" Tag="InventoryViewModel" IconSource="Library" IsVisible="{Binding IsAdmin}" />
+                <ui:FANavigationViewItem Content="Order History" Tag="OrderHistoryViewModel" IconSource="Document" />
+                <ui:FANavigationViewItem Content="Customers" Tag="CustomersViewModel" IconSource="ContactInfo" IsVisible="{Binding IsAdmin}" />
+                <ui:FANavigationViewItem Content="Staff Management" Tag="StaffViewModel" IconSource="People" IsVisible="{Binding IsAdmin}" />
+            </ui:FANavigationView.MenuItems>
+
+            <ContentControl Content="{Binding CurrentPage}" />
+        </ui:FANavigationView>
+    </Grid>
+</Window>

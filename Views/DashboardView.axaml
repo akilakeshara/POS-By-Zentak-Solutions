@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PosApp.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="768"
+             x:Class="PosApp.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+             
+    <Grid RowDefinitions="Auto, Auto, *" Margin="20">
+        <!-- Filters Row -->
+        <Border Grid.Row="0" Background="#232332" CornerRadius="12" Margin="0,0,0,20" Padding="20" BoxShadow="0 4 10 0 #15000000">
+            <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, *, Auto">
+                <TextBlock Grid.Column="0" Text="Start Date:" Foreground="#A0A0A0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <DatePicker Grid.Column="1" SelectedDate="{Binding StartDate}" Margin="0,0,20,0" Background="#1E1E2C" Foreground="#FFFFFF" BorderThickness="0" CornerRadius="6" />
+                
+                <TextBlock Grid.Column="2" Text="End Date:" Foreground="#A0A0A0" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <DatePicker Grid.Column="3" SelectedDate="{Binding EndDate}" Margin="0,0,20,0" Background="#1E1E2C" Foreground="#FFFFFF" BorderThickness="0" CornerRadius="6" />
+
+                <Button Grid.Column="4" Command="{Binding FilterCommand}" Background="#3A3A4C" Foreground="White" CornerRadius="6" Padding="15,8" Content="Filter" VerticalAlignment="Center" />
+
+                <Button Grid.Column="5" Command="{Binding ExportCsvCommand}" CommandParameter="{Binding $parent[UserControl]}" Background="#00B4DB" Foreground="White" FontWeight="Bold" CornerRadius="6" Padding="20,8" Content="Export CSV" VerticalAlignment="Center" HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+
+        <!-- Top Row: KPI Cards -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *, *" Margin="0,0,0,20">
+            <!-- Sales Card -->
+            <Border Grid.Column="0" CornerRadius="16" Margin="0,0,10,0" Padding="25" BoxShadow="0 8 20 0 #33000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#4A00E0" Offset="0"/>
+                        <GradientStop Color="#8E2DE2" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel>
+                    <TextBlock Text="Today's Sales" Foreground="#E0E0FF" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding TodaySales, StringFormat='{}{0:C}'}" Foreground="#FFFFFF" FontSize="42" FontWeight="Black" Margin="0,15,0,0"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Orders Card -->
+            <Border Grid.Column="1" CornerRadius="16" Margin="10,0" Padding="25" BoxShadow="0 8 20 0 #33000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#11998E" Offset="0"/>
+                        <GradientStop Color="#38EF7D" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel>
+                    <TextBlock Text="Orders Today" Foreground="#E0FFE0" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding TodayOrdersCount}" Foreground="#FFFFFF" FontSize="42" FontWeight="Black" Margin="0,15,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Total Products Card -->
+            <Border Grid.Column="2" CornerRadius="16" Margin="10,0,0,0" Padding="25" BoxShadow="0 8 20 0 #33000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#FF512F" Offset="0"/>
+                        <GradientStop Color="#DD2476" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel>
+                    <TextBlock Text="Total Products" Foreground="#FFE0E0" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding TotalProductsCount}" Foreground="#FFFFFF" FontSize="42" FontWeight="Black" Margin="0,15,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Row: Tables -->
+        <Grid Grid.Row="2" ColumnDefinitions="2*, 1*">
+            <!-- Recent Orders -->
+            <Border Grid.Column="0" Background="#232332" CornerRadius="12" Margin="0,0,10,0" Padding="20" BoxShadow="0 8 20 0 #15000000">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0" Text="Recent Orders" FontSize="20" FontWeight="Bold" Foreground="#E0E0E0" Margin="0,0,0,15"/>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding RecentOrders}" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="Transparent" RowBackground="#232332">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Order ID" Binding="{Binding Id}" />
+                            <DataGridTextColumn Header="Time" Binding="{Binding OrderDate, StringFormat='{}{0:HH:mm}'}" />
+                            <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat='{}{0:C}'}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Low Stock Alerts -->
+            <Border Grid.Column="1" Background="#232332" CornerRadius="12" Margin="10,0,0,0" Padding="20" BoxShadow="0 8 20 0 #15000000">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0" Text="Low Stock Alerts" FontSize="20" FontWeight="Bold" Foreground="#FF453A" Margin="0,0,0,15"/>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding LowStockProducts}" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column" Background="Transparent" RowBackground="#232332">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Item" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Stock" Binding="{Binding StockQuantity}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

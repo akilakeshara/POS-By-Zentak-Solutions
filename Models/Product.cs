@@ -1,0 +1,26 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PosApp.Models;
+
+public class Product
+{
+    public int Id { get; set; }
+    
+    [Required]
+    public string Name { get; set; } = string.Empty;
+    
+    [Required]
+    public string Barcode { get; set; } = string.Empty;
+    
+    public string? Description { get; set; }
+    
+    public decimal Price { get; set; }
+    
+    public int StockQuantity { get; set; }
+    
+    // As requested: Local file path only, no BLOBs
+    public string? ImagePath { get; set; }
+    
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
+}
