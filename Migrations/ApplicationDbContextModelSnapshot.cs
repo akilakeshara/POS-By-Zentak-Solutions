@@ -200,7 +200,12 @@ namespace PosApp.Migrations
                     b.Property<decimal>("TotalTaxAmount")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Orders");
                 });
@@ -224,6 +229,9 @@ namespace PosApp.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("TaxAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("UnitCost")
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("UnitPrice")
@@ -2601,6 +2609,15 @@ namespace PosApp.Migrations
                         .IsRequired();
 
                     b.Navigation("Shift");
+                });
+
+            modelBuilder.Entity("PosApp.Models.Order", b =>
+                {
+                    b.HasOne("PosApp.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("PosApp.Models.OrderItem", b =>

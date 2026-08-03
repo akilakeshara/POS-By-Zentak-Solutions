@@ -59,6 +59,7 @@ public partial class App : Application
         services.AddTransient<PosViewModel>();
         services.AddTransient<InventoryViewModel>();
         services.AddTransient<OrderHistoryViewModel>();
+        services.AddTransient<ReportsViewModel>();
         services.AddTransient<ReturnsViewModel>();
         services.AddTransient<ShiftViewModel>();
         services.AddTransient<StaffViewModel>();

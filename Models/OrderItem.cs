@@ -16,6 +16,8 @@ public class OrderItem
     
     public decimal TaxAmount { get; set; }
     
+    public decimal UnitCost { get; set; }
+    
     public decimal DiscountAmount { get; set; }
     
     public decimal Subtotal => (Quantity * UnitPrice) + TaxAmount - DiscountAmount;

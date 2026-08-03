@@ -159,10 +159,11 @@ public partial class PosViewModel : ViewModelBase
         {
             CartItems.Add(new OrderItem
             {
-                Product = product,
                 ProductId = product.Id,
+                Product = product,
                 Quantity = quantity,
-                UnitPrice = currentPrice
+                UnitPrice = currentPrice,
+                UnitCost = product.CostPrice
             });
         }
         _ = RefreshTotalsAsync();
