@@ -76,7 +76,10 @@
                             <Border Background="#252535" CornerRadius="8" Margin="0,5" Padding="15">
                                 <Grid ColumnDefinitions="*, Auto, Auto">
                                     <TextBlock Grid.Column="0" Text="{Binding Product.Name}" Foreground="#FFFFFF" VerticalAlignment="Center" />
-                                    <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat='x{0}'}" Margin="15,0" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#4DA8DA" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="15,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Quantity}" FontWeight="SemiBold" Foreground="#4DA8DA" />
+                                        <TextBlock Text="{Binding Product.UnitOfMeasure}" Margin="2,0,0,0" FontWeight="SemiBold" Foreground="#4DA8DA" />
+                                    </StackPanel>
                                     <TextBlock Grid.Column="2" Text="{Binding Subtotal, StringFormat='{}{0:C}'}" Foreground="#E0E0E0" FontWeight="Bold" VerticalAlignment="Center" />
                                 </Grid>
                             </Border>

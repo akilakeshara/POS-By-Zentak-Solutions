@@ -21,8 +21,10 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Barcode" Binding="{Binding Barcode}" />
                         <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
-                        <DataGridTextColumn Header="Price" Binding="{Binding Price}" />
+                        <DataGridTextColumn Header="Cost" Binding="{Binding CostPrice, StringFormat='{}{0:C}'}" />
+                        <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat='{}{0:C}'}" />
                         <DataGridTextColumn Header="Stock" Binding="{Binding StockQuantity}" />
+                        <DataGridTextColumn Header="UoM" Binding="{Binding UnitOfMeasure}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
@@ -41,12 +43,23 @@
 
                 <Grid ColumnDefinitions="*,*">
                     <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                        <TextBlock Text="Price" Foreground="#A0A0A0"/>
-                        <TextBox Text="{Binding CurrentProduct.Price}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
+                        <TextBlock Text="Cost Price" Foreground="#A0A0A0"/>
+                        <TextBox Text="{Binding CurrentProduct.CostPrice}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                        <TextBlock Text="Stock" Foreground="#A0A0A0"/>
+                        <TextBlock Text="Selling Price" Foreground="#A0A0A0"/>
+                        <TextBox Text="{Binding CurrentProduct.Price}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*">
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="Stock Quantity" Foreground="#A0A0A0"/>
                         <TextBox Text="{Binding CurrentProduct.StockQuantity}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                        <TextBlock Text="Unit of Measure" Foreground="#A0A0A0"/>
+                        <ComboBox ItemsSource="{Binding UnitsOfMeasure}" SelectedItem="{Binding CurrentProduct.UnitOfMeasure}" HorizontalAlignment="Stretch" Background="#1E1E2C" BorderThickness="0" CornerRadius="6"/>
                     </StackPanel>
                 </Grid>
 
