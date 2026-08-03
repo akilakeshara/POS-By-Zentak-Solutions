@@ -11,8 +11,8 @@ using PosApp.Data;
 namespace PosApp.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260803085745_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260803090349_AdvancedPricing")]
+    partial class AdvancedPricing
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -109,6 +109,10 @@ namespace PosApp.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("CustomerType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("LoyaltyPoints")
                         .HasColumnType("TEXT");
 
@@ -156,6 +160,9 @@ namespace PosApp.Migrations
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("TotalTaxAmount")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.ToTable("Orders");
@@ -167,6 +174,9 @@ namespace PosApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<decimal>("DiscountAmount")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("OrderId")
                         .HasColumnType("INTEGER");
 
@@ -174,6 +184,9 @@ namespace PosApp.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Quantity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TaxAmount")
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("UnitPrice")
@@ -210,6 +223,9 @@ namespace PosApp.Migrations
                     b.Property<string>("ImagePath")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsTaxInclusive")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -222,6 +238,9 @@ namespace PosApp.Migrations
 
                     b.Property<string>("UnitOfMeasure")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("WholesalePrice")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -239,1650 +258,1950 @@ namespace PosApp.Migrations
                             Id = 1,
                             Barcode = "1001",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 805.0m,
+                            IsTaxInclusive = true,
                             Name = "Keells Samba 5kg",
                             Price = 1150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 1035.0m
                         },
                         new
                         {
                             Id = 2,
                             Barcode = "1002",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 735.0m,
+                            IsTaxInclusive = true,
                             Name = "Araliya Nadu 5kg",
                             Price = 1050m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 945.0m
                         },
                         new
                         {
                             Id = 3,
                             Barcode = "1003",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 1015.0m,
+                            IsTaxInclusive = true,
                             Name = "Nipuna Keeri Samba 5kg",
                             Price = 1450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 1305.0m
                         },
                         new
                         {
                             Id = 4,
                             Barcode = "1004",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 665.0m,
+                            IsTaxInclusive = true,
                             Name = "Crysbro Red Kekulu 5kg",
                             Price = 950m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 855.0m
                         },
                         new
                         {
                             Id = 5,
                             Barcode = "1005",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 133.0m,
+                            IsTaxInclusive = true,
                             Name = "White Kekulu 1kg (Loose)",
                             Price = 190m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 171.0m
                         },
                         new
                         {
                             Id = 6,
                             Barcode = "1006",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Basmati Rice 1kg",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 7,
                             Barcode = "1007",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 196.0m,
+                            IsTaxInclusive = true,
                             Name = "Kurakkan Flour 400g",
                             Price = 280m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 252.0m
                         },
                         new
                         {
                             Id = 8,
                             Barcode = "1008",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 154.0m,
+                            IsTaxInclusive = true,
                             Name = "Prima Wheat Flour 1kg",
                             Price = 220m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 198.0m
                         },
                         new
                         {
                             Id = 9,
                             Barcode = "1009",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Mung Beans 500g",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 10,
                             Barcode = "1010",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 266.0m,
+                            IsTaxInclusive = true,
                             Name = "Cowpea 500g",
                             Price = 380m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 342.0m
                         },
                         new
                         {
                             Id = 11,
                             Barcode = "1011",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 224.0m,
+                            IsTaxInclusive = true,
                             Name = "Dhal (Lentils) 1kg",
                             Price = 320m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 288.0m
                         },
                         new
                         {
                             Id = 12,
                             Barcode = "1012",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Chickpeas (Kadala) 500g",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 13,
                             Barcode = "1013",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Sago (Saw) 250g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 14,
                             Barcode = "1014",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Oats 400g",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 15,
                             Barcode = "1015",
                             CategoryId = 1,
-                            CostPrice = 0m,
+                            CostPrice = 56.0m,
+                            IsTaxInclusive = true,
                             Name = "Corn Flour 100g",
                             Price = 80m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 72.0m
                         },
                         new
                         {
                             Id = 16,
                             Barcode = "1016",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "Wijaya Chilli Powder 100g",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 17,
                             Barcode = "1017",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Wijaya Curry Powder 100g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 18,
                             Barcode = "1018",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 112.0m,
+                            IsTaxInclusive = true,
                             Name = "Wijaya Roasted Curry Powder 100g",
                             Price = 160m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 144.0m
                         },
                         new
                         {
                             Id = 19,
                             Barcode = "1019",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 56.0m,
+                            IsTaxInclusive = true,
                             Name = "Turmeric Powder (Kaha) 50g",
                             Price = 80m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 72.0m
                         },
                         new
                         {
                             Id = 20,
                             Barcode = "1020",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Pepper Powder (Gammiris) 50g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 21,
                             Barcode = "1021",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 42.0m,
+                            IsTaxInclusive = true,
                             Name = "Mustard Seeds (Aba) 50g",
                             Price = 60m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 54.0m
                         },
                         new
                         {
                             Id = 22,
                             Barcode = "1022",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 63.0m,
+                            IsTaxInclusive = true,
                             Name = "Cumin Seeds (Suduru) 50g",
                             Price = 90m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 81.0m
                         },
                         new
                         {
                             Id = 23,
                             Barcode = "1023",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 98.0m,
+                            IsTaxInclusive = true,
                             Name = "Coriander Powder (Kottamalli) 100g",
                             Price = 140m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 126.0m
                         },
                         new
                         {
                             Id = 24,
                             Barcode = "1024",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Cinnamon Sticks (Kurundu) 50g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 25,
                             Barcode = "1025",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Cardamom (Enasal) 20g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 26,
                             Barcode = "1026",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Cloves (Karabu Nati) 20g",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 27,
                             Barcode = "1027",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Salt Packet 400g",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 28,
                             Barcode = "1028",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 217.0m,
+                            IsTaxInclusive = true,
                             Name = "Maliban Sugar 1kg",
                             Price = 310m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 279.0m
                         },
                         new
                         {
                             Id = 29,
                             Barcode = "1029",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 294.0m,
+                            IsTaxInclusive = true,
                             Name = "MD Tomato Sauce 400g",
                             Price = 420m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 378.0m
                         },
                         new
                         {
                             Id = 30,
                             Barcode = "1030",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Maggi Chilli Sauce 400g",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 31,
                             Barcode = "1031",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 42.0m,
+                            IsTaxInclusive = true,
                             Name = "Knorr Chicken Cubes (2s)",
                             Price = 60m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 54.0m
                         },
                         new
                         {
                             Id = 32,
                             Barcode = "1032",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Knorr Maldive Fish Cubes (2s)",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 33,
                             Barcode = "1033",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Soya Sauce 200ml",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 34,
                             Barcode = "1034",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "Vinegar 350ml",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 35,
                             Barcode = "1035",
                             CategoryId = 2,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Marmite 100g",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 36,
                             Barcode = "1036",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 784.0m,
+                            IsTaxInclusive = true,
                             Name = "Highland Milk Powder 400g",
                             Price = 1120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 1008.0m
                         },
                         new
                         {
                             Id = 37,
                             Barcode = "1037",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 805.0m,
+                            IsTaxInclusive = true,
                             Name = "Raththi Milk Powder 400g",
                             Price = 1150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 1035.0m
                         },
                         new
                         {
                             Id = 38,
                             Barcode = "1038",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 840.0m,
+                            IsTaxInclusive = true,
                             Name = "Anchor Milk Powder 400g",
                             Price = 1200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 1080.0m
                         },
                         new
                         {
                             Id = 39,
                             Barcode = "1039",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 770.0m,
+                            IsTaxInclusive = true,
                             Name = "Pelwatte Milk Powder 400g",
                             Price = 1100m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 990.0m
                         },
                         new
                         {
                             Id = 40,
                             Barcode = "1040",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Highland Fresh Milk 1L",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 41,
                             Barcode = "1041",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 336.0m,
+                            IsTaxInclusive = true,
                             Name = "Kotmale Fresh Milk 1L",
                             Price = 480m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 432.0m
                         },
                         new
                         {
                             Id = 42,
                             Barcode = "1042",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Highland Yoghurt 80g",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 43,
                             Barcode = "1043",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 52.5m,
+                            IsTaxInclusive = true,
                             Name = "Kotmale Yoghurt 80g",
                             Price = 75m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 67.5m
                         },
                         new
                         {
                             Id = 44,
                             Barcode = "1044",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Newdale Yoghurt 80g",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 45,
                             Barcode = "1045",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Astra Margarine 250g",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 46,
                             Barcode = "1046",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 301.0m,
+                            IsTaxInclusive = true,
                             Name = "Meadow Lea Margarine 250g",
                             Price = 430m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 387.0m
                         },
                         new
                         {
                             Id = 47,
                             Barcode = "1047",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Happy Cow Cheese (8 Portions)",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         },
                         new
                         {
                             Id = 48,
                             Barcode = "1048",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 525.0m,
+                            IsTaxInclusive = true,
                             Name = "Kotmale Cheese Wedges",
                             Price = 750m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 675.0m
                         },
                         new
                         {
                             Id = 49,
                             Barcode = "1049",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Brown Eggs (10 Pack)",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 50,
                             Barcode = "1050",
                             CategoryId = 3,
-                            CostPrice = 0m,
+                            CostPrice = 420.0m,
+                            IsTaxInclusive = true,
                             Name = "White Eggs (10 Pack)",
                             Price = 600m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 540.0m
                         },
                         new
                         {
                             Id = 51,
                             Barcode = "1051",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "Maliban Lemon Puff 200g",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 52,
                             Barcode = "1052",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 112.0m,
+                            IsTaxInclusive = true,
                             Name = "Munchee Super Cream Cracker 190g",
                             Price = 160m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 144.0m
                         },
                         new
                         {
                             Id = 53,
                             Barcode = "1053",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 56.0m,
+                            IsTaxInclusive = true,
                             Name = "Maliban Marie 80g",
                             Price = 80m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 72.0m
                         },
                         new
                         {
                             Id = 54,
                             Barcode = "1054",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Munchee Hawaiian Cookie 200g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 55,
                             Barcode = "1055",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Munchee Chocolate Biscuit 100g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 56,
                             Barcode = "1056",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Maliban Gold Marie 300g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 57,
                             Barcode = "1057",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Munchee Tikiri Marie 80g",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 58,
                             Barcode = "1058",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 35.0m,
+                            IsTaxInclusive = true,
                             Name = "Maliban Kome 40g",
                             Price = 50m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 45.0m
                         },
                         new
                         {
                             Id = 59,
                             Barcode = "1059",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Ritzbury Chocolate 50g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 60,
                             Barcode = "1060",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 98.0m,
+                            IsTaxInclusive = true,
                             Name = "Kandos Chocolate 50g",
                             Price = 140m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 126.0m
                         },
                         new
                         {
                             Id = 61,
                             Barcode = "1061",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 56.0m,
+                            IsTaxInclusive = true,
                             Name = "Ritzbury Pebbles 40g",
                             Price = 80m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 72.0m
                         },
                         new
                         {
                             Id = 62,
                             Barcode = "1062",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 42.0m,
+                            IsTaxInclusive = true,
                             Name = "Tipper (Onion) 50g",
                             Price = 60m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 54.0m
                         },
                         new
                         {
                             Id = 63,
                             Barcode = "1063",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 42.0m,
+                            IsTaxInclusive = true,
                             Name = "Tipper (Chilli) 50g",
                             Price = 60m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 54.0m
                         },
                         new
                         {
                             Id = 64,
                             Barcode = "1064",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Cassava Chips 100g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 65,
                             Barcode = "1065",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Mixture (Murukku) 200g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 66,
                             Barcode = "1066",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 49.0m,
+                            IsTaxInclusive = true,
                             Name = "Sunquick Jelly 40g",
                             Price = 70m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 63.0m
                         },
                         new
                         {
                             Id = 67,
                             Barcode = "1067",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Kist Jelly 100g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 68,
                             Barcode = "1068",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 70.0m,
+                            IsTaxInclusive = true,
                             Name = "Mentos Roll",
                             Price = 100m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 90.0m
                         },
                         new
                         {
                             Id = 69,
                             Barcode = "1069",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 21.0m,
+                            IsTaxInclusive = true,
                             Name = "Chupa Chups Lollypop",
                             Price = 30m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 27.0m
                         },
                         new
                         {
                             Id = 70,
                             Barcode = "1070",
                             CategoryId = 4,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Tiktak 18g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 71,
                             Barcode = "1071",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Dilmah Tea Box 200g",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 72,
                             Barcode = "1072",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 294.0m,
+                            IsTaxInclusive = true,
                             Name = "Lipton Ceylonta 200g",
                             Price = 420m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 378.0m
                         },
                         new
                         {
                             Id = 73,
                             Barcode = "1073",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 301.0m,
+                            IsTaxInclusive = true,
                             Name = "Watawala Tea 200g",
                             Price = 430m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 387.0m
                         },
                         new
                         {
                             Id = 74,
                             Barcode = "1074",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "BOPF Loose Tea 100g",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 75,
                             Barcode = "1075",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 525.0m,
+                            IsTaxInclusive = true,
                             Name = "Nescafe Classic 50g",
                             Price = 750m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 675.0m
                         },
                         new
                         {
                             Id = 76,
                             Barcode = "1076",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 665.0m,
+                            IsTaxInclusive = true,
                             Name = "Milo Powder 400g",
                             Price = 950m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 855.0m
                         },
                         new
                         {
                             Id = 77,
                             Barcode = "1077",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Nestomalt 400g",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         },
                         new
                         {
                             Id = 78,
                             Barcode = "1078",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 560.0m,
+                            IsTaxInclusive = true,
                             Name = "Viva 400g",
                             Price = 800m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 720.0m
                         },
                         new
                         {
                             Id = 79,
                             Barcode = "1079",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 336.0m,
+                            IsTaxInclusive = true,
                             Name = "Coca Cola 1.5L",
                             Price = 480m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 432.0m
                         },
                         new
                         {
                             Id = 80,
                             Barcode = "1080",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 336.0m,
+                            IsTaxInclusive = true,
                             Name = "Sprite 1.5L",
                             Price = 480m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 432.0m
                         },
                         new
                         {
                             Id = 81,
                             Barcode = "1081",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "EGB (Elephant House) 1.5L",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 82,
                             Barcode = "1082",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Cream Soda (Elephant House) 1.5L",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 83,
                             Barcode = "1083",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 665.0m,
+                            IsTaxInclusive = true,
                             Name = "Sunquick Orange 330ml",
                             Price = 950m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 855.0m
                         },
                         new
                         {
                             Id = 84,
                             Barcode = "1084",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Kist Nectar 1L",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 85,
                             Barcode = "1085",
                             CategoryId = 5,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Highland Chocolate Milk 200ml",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 86,
                             Barcode = "1086",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 154.0m,
+                            IsTaxInclusive = true,
                             Name = "Signal Toothpaste 120g",
                             Price = 220m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 198.0m
                         },
                         new
                         {
                             Id = 87,
                             Barcode = "1087",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Clogard Toothpaste 120g",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 88,
                             Barcode = "1088",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Supirivicky 70g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 89,
                             Barcode = "1089",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 91.0m,
+                            IsTaxInclusive = true,
                             Name = "Lifebuoy Soap 100g",
                             Price = 130m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 117.0m
                         },
                         new
                         {
                             Id = 90,
                             Barcode = "1090",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 77.0m,
+                            IsTaxInclusive = true,
                             Name = "Sunlight Soap 100g",
                             Price = 110m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 99.0m
                         },
                         new
                         {
                             Id = 91,
                             Barcode = "1091",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Lux Soap 100g",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 92,
                             Barcode = "1092",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 112.0m,
+                            IsTaxInclusive = true,
                             Name = "Baby Cheramy Soap 100g",
                             Price = 160m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 144.0m
                         },
                         new
                         {
                             Id = 93,
                             Barcode = "1093",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Kohomba Soap 90g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 94,
                             Barcode = "1094",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Sunsilk Shampoo 180ml",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 95,
                             Barcode = "1095",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Clear Anti-Dandruff 180ml",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 96,
                             Barcode = "1096",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Lifebuoy Shampoo 90ml",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 97,
                             Barcode = "1097",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Kumarika Hair Oil 100ml",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 98,
                             Barcode = "1098",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Fair & Lovely Cream 25g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 99,
                             Barcode = "1099",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 210.0m,
+                            IsTaxInclusive = true,
                             Name = "Ponds Face Wash 50g",
                             Price = 300m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 270.0m
                         },
                         new
                         {
                             Id = 100,
                             Barcode = "1100",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "Gillette Razor (Blue II)",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 101,
                             Barcode = "1101",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Eva Sanitary Napkins (10s)",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 102,
                             Barcode = "1102",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 154.0m,
+                            IsTaxInclusive = true,
                             Name = "Fems Sanitary Napkins (10s)",
                             Price = 220m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 198.0m
                         },
                         new
                         {
                             Id = 103,
                             Barcode = "1103",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Baby Cheramy Cologne 100ml",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 104,
                             Barcode = "1104",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 196.0m,
+                            IsTaxInclusive = true,
                             Name = "Pears Baby Powder 100g",
                             Price = 280m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 252.0m
                         },
                         new
                         {
                             Id = 105,
                             Barcode = "1105",
                             CategoryId = 6,
-                            CostPrice = 0m,
+                            CostPrice = 70.0m,
+                            IsTaxInclusive = true,
                             Name = "Dettol Plaster (5s)",
                             Price = 100m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 90.0m
                         },
                         new
                         {
                             Id = 106,
                             Barcode = "1106",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Sunlight Washing Powder 1kg",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 107,
                             Barcode = "1107",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Surf Excel 1kg",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         },
                         new
                         {
                             Id = 108,
                             Barcode = "1108",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 420.0m,
+                            IsTaxInclusive = true,
                             Name = "Diva Washing Powder 1kg",
                             Price = 600m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 540.0m
                         },
                         new
                         {
                             Id = 109,
                             Barcode = "1109",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Vim Dishwash Liquid 250ml",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 110,
                             Barcode = "1110",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Vim Dishwash Bar 300g",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 111,
                             Barcode = "1111",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Harpic Toilet Cleaner 500ml",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 112,
                             Barcode = "1112",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Lysol Floor Cleaner 500ml",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 113,
                             Barcode = "1113",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Mortein Mosquito Coil",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 114,
                             Barcode = "1114",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 154.0m,
+                            IsTaxInclusive = true,
                             Name = "Ninja Mosquito Coil",
                             Price = 220m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 198.0m
                         },
                         new
                         {
                             Id = 115,
                             Barcode = "1115",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Dettol Antiseptic Liquid 100ml",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 116,
                             Barcode = "1116",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Flora Tissues (100 Pulls)",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 117,
                             Barcode = "1117",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Flora Toilet Roll",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 118,
                             Barcode = "1118",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Garbage Bags (Large, 10s)",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 119,
                             Barcode = "1119",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 10.5m,
+                            IsTaxInclusive = true,
                             Name = "Matches (Gini Kuru) Pack",
                             Price = 15m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 13.5m
                         },
                         new
                         {
                             Id = 120,
                             Barcode = "1120",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 105.0m,
+                            IsTaxInclusive = true,
                             Name = "Candles (5 Pack)",
                             Price = 150m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 135.0m
                         },
                         new
                         {
                             Id = 121,
                             Barcode = "1121",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 70.0m,
+                            IsTaxInclusive = true,
                             Name = "Scouring Pad (Sponge)",
                             Price = 100m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 90.0m
                         },
                         new
                         {
                             Id = 122,
                             Barcode = "1122",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Broom (Idala)",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 123,
                             Barcode = "1123",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Mop Head",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 124,
                             Barcode = "1124",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 280.0m,
+                            IsTaxInclusive = true,
                             Name = "Shopping Bags (100s)",
                             Price = 400m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 360.0m
                         },
                         new
                         {
                             Id = 125,
                             Barcode = "1125",
                             CategoryId = 7,
-                            CostPrice = 0m,
+                            CostPrice = 525.0m,
+                            IsTaxInclusive = true,
                             Name = "Aluminium Foil Roll",
                             Price = 750m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 675.0m
                         },
                         new
                         {
                             Id = 126,
                             Barcode = "1126",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Big Onion 1kg",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 127,
                             Barcode = "1127",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Red Onion 1kg",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 128,
                             Barcode = "1128",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Potatoes (Ala) 1kg",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 129,
                             Barcode = "1129",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 525.0m,
+                            IsTaxInclusive = true,
                             Name = "Garlic (Sudulunu) 500g",
                             Price = 750m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 675.0m
                         },
                         new
                         {
                             Id = 130,
                             Barcode = "1130",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 210.0m,
+                            IsTaxInclusive = true,
                             Name = "Lime (Dehi) 250g",
                             Price = 300m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 270.0m
                         },
                         new
                         {
                             Id = 131,
                             Barcode = "1131",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Green Chilli (Amu Miris) 250g",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 132,
                             Barcode = "1132",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 175.0m,
+                            IsTaxInclusive = true,
                             Name = "Tomatoes 500g",
                             Price = 250m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 225.0m
                         },
                         new
                         {
                             Id = 133,
                             Barcode = "1133",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 245.0m,
+                            IsTaxInclusive = true,
                             Name = "Carrot 500g",
                             Price = 350m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 315.0m
                         },
                         new
                         {
                             Id = 134,
                             Barcode = "1134",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Banana (Kolikuttu) 1kg",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 135,
                             Barcode = "1135",
                             CategoryId = 8,
-                            CostPrice = 0m,
+                            CostPrice = 140.0m,
+                            IsTaxInclusive = true,
                             Name = "Papaya 1kg",
                             Price = 200m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 180.0m
                         },
                         new
                         {
                             Id = 136,
                             Barcode = "1136",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Captain Salmon (Tin Fish) 425g",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         },
                         new
                         {
                             Id = 137,
                             Barcode = "1137",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 525.0m,
+                            IsTaxInclusive = true,
                             Name = "Highland Canned Fish 425g",
                             Price = 750m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 675.0m
                         },
                         new
                         {
                             Id = 138,
                             Barcode = "1138",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 455.0m,
+                            IsTaxInclusive = true,
                             Name = "Kist Jam (Mixed Fruit) 500g",
                             Price = 650m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 585.0m
                         },
                         new
                         {
                             Id = 139,
                             Barcode = "1139",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "MD Strawberry Jam 300g",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 140,
                             Barcode = "1140",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 84.0m,
+                            IsTaxInclusive = true,
                             Name = "Prima Kottu Mee (Chicken) 80g",
                             Price = 120m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 108.0m
                         },
                         new
                         {
                             Id = 141,
                             Barcode = "1141",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 77.0m,
+                            IsTaxInclusive = true,
                             Name = "Maggi 2-Minute Noodles 75g",
                             Price = 110m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 99.0m
                         },
                         new
                         {
                             Id = 142,
                             Barcode = "1142",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 420.0m,
+                            IsTaxInclusive = true,
                             Name = "Kist Baked Beans 400g",
                             Price = 600m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 540.0m
                         },
                         new
                         {
                             Id = 143,
                             Barcode = "1143",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 385.0m,
+                            IsTaxInclusive = true,
                             Name = "Canned Button Mushrooms",
                             Price = 550m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 495.0m
                         },
                         new
                         {
                             Id = 144,
                             Barcode = "1144",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 315.0m,
+                            IsTaxInclusive = true,
                             Name = "Sweet Corn Tin 400g",
                             Price = 450m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 405.0m
                         },
                         new
                         {
                             Id = 145,
                             Barcode = "1145",
                             CategoryId = 9,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Coconut Milk Powder (Maggi) 300g",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         },
                         new
                         {
                             Id = 146,
                             Barcode = "1146",
                             CategoryId = 10,
-                            CostPrice = 0m,
+                            CostPrice = 126.0m,
+                            IsTaxInclusive = true,
                             Name = "Sliced Bread (Roast)",
                             Price = 180m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 162.0m
                         },
                         new
                         {
                             Id = 147,
                             Barcode = "1147",
                             CategoryId = 10,
-                            CostPrice = 0m,
+                            CostPrice = 133.0m,
+                            IsTaxInclusive = true,
                             Name = "Sliced Bread (Soft)",
                             Price = 190m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 171.0m
                         },
                         new
                         {
                             Id = 148,
                             Barcode = "1148",
                             CategoryId = 10,
-                            CostPrice = 0m,
+                            CostPrice = 70.0m,
+                            IsTaxInclusive = true,
                             Name = "Fish Bun (Malu Paan)",
                             Price = 100m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 90.0m
                         },
                         new
                         {
                             Id = 149,
                             Barcode = "1149",
                             CategoryId = 10,
-                            CostPrice = 0m,
+                            CostPrice = 63.0m,
+                            IsTaxInclusive = true,
                             Name = "Tea Bun (Kimbula)",
                             Price = 90m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 81.0m
                         },
                         new
                         {
                             Id = 150,
                             Barcode = "1150",
                             CategoryId = 10,
-                            CostPrice = 0m,
+                            CostPrice = 595.0m,
+                            IsTaxInclusive = true,
                             Name = "Butter Cake 500g",
                             Price = 850m,
                             StockQuantity = 100m,
-                            UnitOfMeasure = "Pcs"
+                            UnitOfMeasure = "Pcs",
+                            WholesalePrice = 765.0m
                         });
                 });
 
@@ -1910,6 +2229,93 @@ namespace PosApp.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductBatches");
+                });
+
+            modelBuilder.Entity("PosApp.Models.ProductTax", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TaxId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("TaxId");
+
+                    b.ToTable("ProductTaxes");
+                });
+
+            modelBuilder.Entity("PosApp.Models.Promotion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("BuyQuantity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("DiscountValue")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("GetQuantity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Promotions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BuyQuantity = 1m,
+                            DiscountValue = 0m,
+                            GetQuantity = 1m,
+                            IsActive = true,
+                            Name = "BOGO Biscuits",
+                            ProductId = 31,
+                            Type = "BOGO"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BuyQuantity = 5m,
+                            DiscountValue = 50m,
+                            GetQuantity = 0m,
+                            IsActive = true,
+                            Name = "Bulk Sugar Discount",
+                            ProductId = 27,
+                            Type = "FixedPriceQuantity"
+                        });
                 });
 
             modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
@@ -1989,6 +2395,43 @@ namespace PosApp.Migrations
                     b.ToTable("Suppliers");
                 });
 
+            modelBuilder.Entity("PosApp.Models.Tax", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("RatePercentage")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Taxes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsActive = true,
+                            Name = "VAT",
+                            RatePercentage = 18m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsActive = true,
+                            Name = "SSCL",
+                            RatePercentage = 2.5m
+                        });
+                });
+
             modelBuilder.Entity("PosApp.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -2062,6 +2505,34 @@ namespace PosApp.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("PosApp.Models.ProductTax", b =>
+                {
+                    b.HasOne("PosApp.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PosApp.Models.Tax", "Tax")
+                        .WithMany("ProductTaxes")
+                        .HasForeignKey("TaxId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Tax");
+                });
+
+            modelBuilder.Entity("PosApp.Models.Promotion", b =>
+                {
+                    b.HasOne("PosApp.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
                 {
                     b.HasOne("PosApp.Models.Supplier", "Supplier")
@@ -2105,6 +2576,11 @@ namespace PosApp.Migrations
             modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("PosApp.Models.Tax", b =>
+                {
+                    b.Navigation("ProductTaxes");
                 });
 #pragma warning restore 612, 618
         }

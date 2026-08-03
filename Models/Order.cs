@@ -11,6 +11,8 @@ public class Order
     
     public decimal TotalAmount { get; set; }
     
+    public decimal TotalTaxAmount { get; set; }
+    
     public decimal DiscountAmount { get; set; } = 0;
     
     public string PaymentMethod { get; set; } = "Cash"; // "Cash", "Card"

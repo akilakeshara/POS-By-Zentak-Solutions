@@ -101,9 +101,11 @@
                         </Grid>
                         
                         <StackPanel IsVisible="{Binding SelectedCustomer, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,15,0,0">
-                            <Grid ColumnDefinitions="Auto, *">
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto">
                                 <TextBlock Grid.Column="0" Text="Found: " Foreground="#A0A0A0" />
                                 <TextBlock Grid.Column="1" Text="{Binding SelectedCustomer.Name}" Foreground="#4DA8DA" FontWeight="Bold" />
+                                <TextBlock Grid.Column="2" Text="Type: " Foreground="#A0A0A0" Margin="10,0,0,0"/>
+                                <TextBlock Grid.Column="3" Text="{Binding SelectedCustomer.CustomerType}" Foreground="#E0E0E0" FontWeight="SemiBold" />
                             </Grid>
                             <Grid ColumnDefinitions="Auto, *">
                                 <TextBlock Grid.Column="0" Text="Pts Available: " Foreground="#A0A0A0" />
@@ -134,7 +136,15 @@
                             <TextBlock Grid.Column="1" Text="{Binding SubTotalAmount, StringFormat='{}{0:C}'}" FontSize="16" Foreground="#E0E0E0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                         </Grid>
                         <Grid ColumnDefinitions="*, *" Margin="0,0,0,10">
-                            <TextBlock Grid.Column="0" Text="Discount:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="0" Text="Promo Savings:" FontSize="16" Foreground="#FF3B30" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding PromotionalSavings, StringFormat='-{0:C}'}" FontSize="16" Foreground="#FF3B30" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, *" Margin="0,0,0,10">
+                            <TextBlock Grid.Column="0" Text="Tax:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding TotalTaxAmount, StringFormat='+{0:C}'}" FontSize="16" Foreground="#E0E0E0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, *" Margin="0,0,0,10">
+                            <TextBlock Grid.Column="0" Text="Manual Discount:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
                             <NumericUpDown Grid.Column="1" Value="{Binding DiscountAmount}" Minimum="0" Maximum="{Binding SubTotalAmount}" Background="#1E1E2C" Foreground="#FF453A" BorderThickness="0" CornerRadius="6" HorizontalAlignment="Right" Width="100"/>
                         </Grid>
                         <Grid ColumnDefinitions="*, *" Margin="0,0,0,15" IsVisible="{Binding PointsToRedeem, Converter={x:Static ObjectConverters.IsNotNull}}">

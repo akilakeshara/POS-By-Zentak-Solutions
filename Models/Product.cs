@@ -16,11 +16,15 @@ public class Product
     
     public decimal Price { get; set; }
     
+    public decimal WholesalePrice { get; set; }
+    
     public decimal CostPrice { get; set; }
     
     public decimal StockQuantity { get; set; }
     
     public string UnitOfMeasure { get; set; } = "Pcs";
+    
+    public bool IsTaxInclusive { get; set; } = true;
     
     // As requested: Local file path only, no BLOBs
     public string? ImagePath { get; set; }

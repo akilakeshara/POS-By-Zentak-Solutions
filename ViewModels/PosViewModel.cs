@@ -16,6 +16,8 @@ public partial class PosViewModel : ViewModelBase
     private readonly ICustomerService? _customerService;
     private readonly IHardwareService? _hardwareService;
     private readonly ISettingsService? _settingsService;
+    private readonly ITaxService? _taxService;
+    private readonly IPromotionService? _promotionService;
 
     [ObservableProperty]
     public partial ObservableCollection<OrderItem> CartItems { get; set; } = new();
@@ -28,6 +30,12 @@ public partial class PosViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial decimal DiscountAmount { get; set; } = 0m;
+
+    [ObservableProperty]
+    public partial decimal PromotionalSavings { get; set; } = 0m;
+
+    [ObservableProperty]
+    public partial decimal TotalTaxAmount { get; set; } = 0m;
 
     [ObservableProperty]
     public partial string SelectedPaymentMethod { get; set; } = "Cash";
@@ -44,15 +52,17 @@ public partial class PosViewModel : ViewModelBase
     public ObservableCollection<string> PaymentMethods { get; } = new() { "Cash", "Card" };
 
     public decimal SubTotalAmount => CartItems.Sum(x => x.Subtotal);
-    public decimal TotalAmount => SubTotalAmount - DiscountAmount - PointsToRedeem;
+    public decimal TotalAmount => SubTotalAmount + TotalTaxAmount - DiscountAmount - PointsToRedeem;
 
-    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService, IHardwareService hardwareService, ISettingsService settingsService)
+    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService, IHardwareService hardwareService, ISettingsService settingsService, ITaxService taxService, IPromotionService promotionService)
     {
         _productService = productService;
         _orderService = orderService;
         _customerService = customerService;
         _hardwareService = hardwareService;
         _settingsService = settingsService;
+        _taxService = taxService;
+        _promotionService = promotionService;
         _ = LoadProductsAsync();
     }
 
@@ -110,10 +120,13 @@ public partial class PosViewModel : ViewModelBase
     {
         if (product == null) return;
 
+        decimal currentPrice = (SelectedCustomer?.CustomerType == "Wholesale") ? product.WholesalePrice : product.Price;
+
         var existingItem = CartItems.FirstOrDefault(x => x.ProductId == product.Id);
         if (existingItem != null)
         {
             existingItem.Quantity += quantity;
+            existingItem.UnitPrice = currentPrice;
             var index = CartItems.IndexOf(existingItem);
             CartItems[index] = existingItem;
         }
@@ -124,15 +137,15 @@ public partial class PosViewModel : ViewModelBase
                 Product = product,
                 ProductId = product.Id,
                 Quantity = quantity,
-                UnitPrice = product.Price
+                UnitPrice = currentPrice
             });
         }
-        RefreshTotals();
+        _ = RefreshTotalsAsync();
     }
     
     partial void OnDiscountAmountChanged(decimal value)
     {
-        RefreshTotals();
+        _ = RefreshTotalsAsync();
     }
 
     partial void OnPointsToRedeemChanged(decimal value)
@@ -141,18 +154,48 @@ public partial class PosViewModel : ViewModelBase
         {
             PointsToRedeem = SelectedCustomer.LoyaltyPoints; // Cap at max points
         }
-        else if (value > SubTotalAmount - DiscountAmount)
+        else if (value > SubTotalAmount + TotalTaxAmount - DiscountAmount)
         {
-            PointsToRedeem = SubTotalAmount - DiscountAmount; // Cap at total amount
+            PointsToRedeem = SubTotalAmount + TotalTaxAmount - DiscountAmount; // Cap at total amount
         }
         else
         {
-            RefreshTotals();
+            _ = RefreshTotalsAsync();
         }
     }
 
-    private void RefreshTotals()
+    private async Task RefreshTotalsAsync()
     {
+        decimal totalTax = 0m;
+        decimal totalPromo = 0m;
+
+        foreach (var item in CartItems.ToList())
+        {
+            if (item.Product != null)
+            {
+                if (_promotionService != null)
+                {
+                    item.DiscountAmount = await _promotionService.CalculateDiscountAsync(item);
+                    totalPromo += item.DiscountAmount;
+                }
+                
+                if (_taxService != null)
+                {
+                    item.TaxAmount = await _taxService.CalculateTaxAmountAsync(item.Product, item.Quantity, item.UnitPrice);
+                    totalTax += item.TaxAmount;
+                }
+                
+                var index = CartItems.IndexOf(item);
+                if (index >= 0)
+                {
+                    CartItems[index] = item; // Trigger UI update for subtotal if needed
+                }
+            }
+        }
+
+        PromotionalSavings = totalPromo;
+        TotalTaxAmount = totalTax;
+
         OnPropertyChanged(nameof(SubTotalAmount));
         OnPropertyChanged(nameof(TotalAmount));
     }
@@ -167,7 +210,8 @@ public partial class PosViewModel : ViewModelBase
         var order = new Order
         {
             TotalAmount = TotalAmount,
-            DiscountAmount = DiscountAmount + PointsToRedeem,
+            TotalTaxAmount = TotalTaxAmount,
+            DiscountAmount = DiscountAmount + PointsToRedeem + PromotionalSavings,
             PaymentMethod = SelectedPaymentMethod,
             OrderItems = CartItems.ToList(),
             CustomerId = SelectedCustomer?.Id,
@@ -206,6 +250,19 @@ public partial class PosViewModel : ViewModelBase
     {
         if (_customerService == null || string.IsNullOrWhiteSpace(CustomerPhoneSearch)) return;
         SelectedCustomer = await _customerService.GetCustomerByPhoneAsync(CustomerPhoneSearch);
+        
+        // Refresh prices based on customer type (Retail/Wholesale)
+        if (SelectedCustomer != null)
+        {
+            foreach (var item in CartItems.ToList())
+            {
+                if (item.Product != null)
+                {
+                    item.UnitPrice = (SelectedCustomer.CustomerType == "Wholesale") ? item.Product.WholesalePrice : item.Product.Price;
+                }
+            }
+            _ = RefreshTotalsAsync();
+        }
     }
 
     [RelayCommand]
@@ -217,6 +274,8 @@ public partial class PosViewModel : ViewModelBase
         SelectedCustomer = null;
         CustomerPhoneSearch = string.Empty;
         PointsToRedeem = 0m;
-        RefreshTotals();
+        PromotionalSavings = 0m;
+        TotalTaxAmount = 0m;
+        _ = RefreshTotalsAsync();
     }
 }

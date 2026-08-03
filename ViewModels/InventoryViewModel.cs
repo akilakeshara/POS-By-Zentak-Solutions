@@ -60,9 +60,11 @@ public partial class InventoryViewModel : ViewModelBase
                 Name = value.Name,
                 Barcode = value.Barcode,
                 Price = value.Price,
+                WholesalePrice = value.WholesalePrice,
                 CostPrice = value.CostPrice,
                 StockQuantity = value.StockQuantity,
                 UnitOfMeasure = value.UnitOfMeasure,
+                IsTaxInclusive = value.IsTaxInclusive,
                 CategoryId = value.CategoryId,
                 ImagePath = value.ImagePath
             };

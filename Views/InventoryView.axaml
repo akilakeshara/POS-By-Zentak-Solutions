@@ -22,7 +22,8 @@
                         <DataGridTextColumn Header="Barcode" Binding="{Binding Barcode}" />
                         <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
                         <DataGridTextColumn Header="Cost" Binding="{Binding CostPrice, StringFormat='{}{0:C}'}" />
-                        <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat='{}{0:C}'}" />
+                        <DataGridTextColumn Header="Retail" Binding="{Binding Price, StringFormat='{}{0:C}'}" />
+                        <DataGridTextColumn Header="Wholesale" Binding="{Binding WholesalePrice, StringFormat='{}{0:C}'}" />
                         <DataGridTextColumn Header="Stock" Binding="{Binding StockQuantity}" />
                         <DataGridTextColumn Header="UoM" Binding="{Binding UnitOfMeasure}" />
                     </DataGrid.Columns>
@@ -47,8 +48,15 @@
                         <TextBox Text="{Binding CurrentProduct.CostPrice}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                        <TextBlock Text="Selling Price" Foreground="#A0A0A0"/>
+                        <TextBlock Text="Selling Price (Retail)" Foreground="#A0A0A0"/>
                         <TextBox Text="{Binding CurrentProduct.Price}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*">
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                        <TextBlock Text="Wholesale Price" Foreground="#A0A0A0"/>
+                        <TextBox Text="{Binding CurrentProduct.WholesalePrice}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="10"/>
                     </StackPanel>
                 </Grid>
 
@@ -63,8 +71,15 @@
                     </StackPanel>
                 </Grid>
 
-                <TextBlock Text="Category" Foreground="#A0A0A0"/>
-                <ComboBox ItemsSource="{Binding Categories}" SelectedValue="{Binding CurrentProduct.CategoryId}" SelectedValueBinding="{Binding Id}" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" Background="#1E1E2C" BorderThickness="0" CornerRadius="6"/>
+                <Grid ColumnDefinitions="*,*">
+                    <StackPanel Grid.Column="0" Margin="0,0,5,0" VerticalAlignment="Center">
+                        <CheckBox Content="Price is Tax Inclusive" IsChecked="{Binding CurrentProduct.IsTaxInclusive}" Foreground="#E0E0E0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                        <TextBlock Text="Category" Foreground="#A0A0A0"/>
+                        <ComboBox ItemsSource="{Binding Categories}" SelectedValue="{Binding CurrentProduct.CategoryId}" SelectedValueBinding="{Binding Id}" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" Background="#1E1E2C" BorderThickness="0" CornerRadius="6"/>
+                    </StackPanel>
+                </Grid>
 
                 <TextBlock Text="Image" Foreground="#A0A0A0"/>
                 <Grid ColumnDefinitions="*, Auto">

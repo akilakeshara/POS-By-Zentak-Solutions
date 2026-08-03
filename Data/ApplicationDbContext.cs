@@ -18,6 +18,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<ProductBatch> ProductBatches { get; set; }
     public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
     public DbSet<PurchaseOrderItem> PurchaseOrderItems { get; set; }
+    public DbSet<Tax> Taxes { get; set; }
+    public DbSet<ProductTax> ProductTaxes { get; set; }
+    public DbSet<Promotion> Promotions { get; set; }
     public string DbPath { get; }
 
     public ApplicationDbContext()
@@ -57,7 +60,7 @@ public class ApplicationDbContext : DbContext
         // Helper to add products quickly
         void AddP(string name, decimal price, int cat, decimal stock = 100m)
         {
-            products.Add(new Product { Id = id, Name = name, Barcode = (1000 + id).ToString(), Price = price, StockQuantity = stock, CategoryId = cat });
+            products.Add(new Product { Id = id, Name = name, Barcode = (1000 + id).ToString(), Price = price, WholesalePrice = price * 0.9m, CostPrice = price * 0.7m, StockQuantity = stock, CategoryId = cat });
             id++;
         }
 
@@ -241,5 +244,15 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Customer>()
             .HasIndex(c => c.PhoneNumber)
             .IsUnique();
+            
+        modelBuilder.Entity<Tax>().HasData(
+            new Tax { Id = 1, Name = "VAT", RatePercentage = 18m, IsActive = true },
+            new Tax { Id = 2, Name = "SSCL", RatePercentage = 2.5m, IsActive = true }
+        );
+        
+        modelBuilder.Entity<Promotion>().HasData(
+            new Promotion { Id = 1, Name = "BOGO Biscuits", Type = "BOGO", ProductId = 31, BuyQuantity = 1, GetQuantity = 1, IsActive = true }, // Product 31 is Maliban Lemon Puff
+            new Promotion { Id = 2, Name = "Bulk Sugar Discount", Type = "FixedPriceQuantity", ProductId = 27, BuyQuantity = 5, DiscountValue = 50, IsActive = true } // Product 27 is Maliban Sugar 1kg
+        );
     }
 }
