@@ -113,13 +113,7 @@ public partial class PosViewModel : ViewModelBase
         var existingItem = CartItems.FirstOrDefault(x => x.ProductId == product.Id);
         if (existingItem != null)
         {
-            // Note: Since quantity is decimal we should ideally cast existingItem.Quantity if we support decimal quantities.
-            // For now, if we mix weighted and non-weighted, we just cast to int if we didn't change the model.
-            // Wait, OrderItem.Quantity is an int in the current model!
-            // I should update OrderItem model later, but for now I'll round it or cast to int if it's > 0, 
-            // but if it's a weighted item like 1.5kg, int will lose precision.
-            // Let's just add it as a new line item if it's a scale item to avoid grouping issues.
-            existingItem.Quantity += (int)Math.Max(1, Math.Round(quantity));
+            existingItem.Quantity += quantity;
             var index = CartItems.IndexOf(existingItem);
             CartItems[index] = existingItem;
         }
@@ -129,7 +123,7 @@ public partial class PosViewModel : ViewModelBase
             {
                 Product = product,
                 ProductId = product.Id,
-                Quantity = (int)Math.Max(1, Math.Round(quantity)), // Will need DB migration for decimal Quantity later
+                Quantity = quantity,
                 UnitPrice = product.Price
             });
         }
