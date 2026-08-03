@@ -16,7 +16,11 @@ public class Product
     
     public decimal Price { get; set; }
     
-    public int StockQuantity { get; set; }
+    public decimal CostPrice { get; set; }
+    
+    public decimal StockQuantity { get; set; }
+    
+    public string UnitOfMeasure { get; set; } = "Pcs";
     
     // As requested: Local file path only, no BLOBs
     public string? ImagePath { get; set; }

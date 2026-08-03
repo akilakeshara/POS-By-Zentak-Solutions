@@ -14,7 +14,10 @@ public class ApplicationDbContext : DbContext
     public DbSet<OrderItem> OrderItems { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<Customer> Customers { get; set; }
-
+    public DbSet<Supplier> Suppliers { get; set; }
+    public DbSet<ProductBatch> ProductBatches { get; set; }
+    public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
+    public DbSet<PurchaseOrderItem> PurchaseOrderItems { get; set; }
     public string DbPath { get; }
 
     public ApplicationDbContext()
@@ -52,7 +55,7 @@ public class ApplicationDbContext : DbContext
         int id = 1;
 
         // Helper to add products quickly
-        void AddP(string name, decimal price, int cat, int stock = 100)
+        void AddP(string name, decimal price, int cat, decimal stock = 100m)
         {
             products.Add(new Product { Id = id, Name = name, Barcode = (1000 + id).ToString(), Price = price, StockQuantity = stock, CategoryId = cat });
             id++;

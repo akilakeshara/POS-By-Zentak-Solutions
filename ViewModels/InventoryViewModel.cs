@@ -22,6 +22,8 @@ public partial class InventoryViewModel : ViewModelBase
     [ObservableProperty]
     public partial ObservableCollection<Category> Categories { get; set; } = new();
 
+    public ObservableCollection<string> UnitsOfMeasure { get; } = new() { "Pcs", "Kg", "L", "Pack" };
+
     [ObservableProperty]
     public partial Product? SelectedProduct { get; set; }
 
@@ -58,7 +60,9 @@ public partial class InventoryViewModel : ViewModelBase
                 Name = value.Name,
                 Barcode = value.Barcode,
                 Price = value.Price,
+                CostPrice = value.CostPrice,
                 StockQuantity = value.StockQuantity,
+                UnitOfMeasure = value.UnitOfMeasure,
                 CategoryId = value.CategoryId,
                 ImagePath = value.ImagePath
             };
