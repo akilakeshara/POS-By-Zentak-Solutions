@@ -51,6 +51,7 @@ public partial class App : Application
         services.AddSingleton<IHardwareService, HardwareService>();
         services.AddSingleton<ITaxService, TaxService>();
         services.AddSingleton<IPromotionService, PromotionService>();
+        services.AddScoped<IShiftService, ShiftService>();
 
         // ViewModels
         services.AddTransient<MainViewModel>();
@@ -58,6 +59,8 @@ public partial class App : Application
         services.AddTransient<PosViewModel>();
         services.AddTransient<InventoryViewModel>();
         services.AddTransient<OrderHistoryViewModel>();
+        services.AddTransient<ReturnsViewModel>();
+        services.AddTransient<ShiftViewModel>();
         services.AddTransient<StaffViewModel>();
         services.AddTransient<CustomersViewModel>();
         services.AddTransient<SettingsViewModel>();

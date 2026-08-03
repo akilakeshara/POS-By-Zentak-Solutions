@@ -15,7 +15,13 @@ public class Order
     
     public decimal DiscountAmount { get; set; } = 0;
     
-    public string PaymentMethod { get; set; } = "Cash"; // "Cash", "Card"
+    public string PaymentMethod { get; set; } = "Cash"; // "Cash", "Card", "Split"
+    
+    public decimal CashAmount { get; set; }
+    
+    public decimal CardAmount { get; set; }
+    
+    public string Status { get; set; } = "Completed"; // "Completed", "Hold", "Voided"
 
     public int? CustomerId { get; set; }
     

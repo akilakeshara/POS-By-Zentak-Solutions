@@ -33,6 +33,8 @@
                 <ui:FANavigationViewItem Content="Point of Sale" Tag="PosViewModel" IconSource="Shop" />
                 <ui:FANavigationViewItem Content="Inventory" Tag="InventoryViewModel" IconSource="Library" IsVisible="{Binding IsAdmin}" />
                 <ui:FANavigationViewItem Content="Order History" Tag="OrderHistoryViewModel" IconSource="Document" />
+                <ui:FANavigationViewItem Content="Returns" Tag="ReturnsViewModel" IconSource="Undo" />
+                <ui:FANavigationViewItem Content="Cash Drawer" Tag="ShiftViewModel" IconSource="Calculator" />
                 <ui:FANavigationViewItem Content="Customers" Tag="CustomersViewModel" IconSource="ContactInfo" IsVisible="{Binding IsAdmin}" />
                 <ui:FANavigationViewItem Content="Staff Management" Tag="StaffViewModel" IconSource="People" IsVisible="{Binding IsAdmin}" />
             </ui:FANavigationView.MenuItems>

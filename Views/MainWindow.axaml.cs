@@ -34,6 +34,10 @@ public partial class MainWindow : Window
                 navService?.NavigateTo<InventoryViewModel>();
             else if (tag == "OrderHistoryViewModel")
                 navService?.NavigateTo<OrderHistoryViewModel>();
+            else if (tag == "ReturnsViewModel")
+                navService?.NavigateTo<ReturnsViewModel>();
+            else if (tag == "ShiftViewModel")
+                navService?.NavigateTo<ShiftViewModel>();
             else if (tag == "CustomersViewModel")
                 navService?.NavigateTo<CustomersViewModel>();
             else if (tag == "StaffViewModel")

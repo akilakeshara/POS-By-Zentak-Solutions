@@ -18,6 +18,22 @@ public partial class PosViewModel : ViewModelBase
     private readonly ISettingsService? _settingsService;
     private readonly ITaxService? _taxService;
     private readonly IPromotionService? _promotionService;
+    private readonly IUserService? _userService;
+
+    [ObservableProperty]
+    public partial bool IsManagerAuthRequired { get; set; } = false;
+
+    [ObservableProperty]
+    public partial string ManagerPassword { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string ManagerAuthErrorMessage { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsResumeOrderDialogVisible { get; set; } = false;
+
+    [ObservableProperty]
+    public partial ObservableCollection<Order> HeldOrders { get; set; } = new();
 
     [ObservableProperty]
     public partial ObservableCollection<OrderItem> CartItems { get; set; } = new();
@@ -40,6 +56,14 @@ public partial class PosViewModel : ViewModelBase
     [ObservableProperty]
     public partial string SelectedPaymentMethod { get; set; } = "Cash";
 
+    public bool IsSplitPaymentSelected => SelectedPaymentMethod == "Split";
+
+    [ObservableProperty]
+    public partial decimal CashPaymentAmount { get; set; } = 0m;
+
+    [ObservableProperty]
+    public partial decimal CardPaymentAmount { get; set; } = 0m;
+
     [ObservableProperty]
     public partial string CustomerPhoneSearch { get; set; } = string.Empty;
 
@@ -49,12 +73,12 @@ public partial class PosViewModel : ViewModelBase
     [ObservableProperty]
     public partial decimal PointsToRedeem { get; set; } = 0m;
 
-    public ObservableCollection<string> PaymentMethods { get; } = new() { "Cash", "Card" };
+    public ObservableCollection<string> PaymentMethods { get; } = new() { "Cash", "Card", "Split" };
 
     public decimal SubTotalAmount => CartItems.Sum(x => x.Subtotal);
     public decimal TotalAmount => SubTotalAmount + TotalTaxAmount - DiscountAmount - PointsToRedeem;
 
-    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService, IHardwareService hardwareService, ISettingsService settingsService, ITaxService taxService, IPromotionService promotionService)
+    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService, IHardwareService hardwareService, ISettingsService settingsService, ITaxService taxService, IPromotionService promotionService, IUserService userService)
     {
         _productService = productService;
         _orderService = orderService;
@@ -63,6 +87,7 @@ public partial class PosViewModel : ViewModelBase
         _settingsService = settingsService;
         _taxService = taxService;
         _promotionService = promotionService;
+        _userService = userService;
         _ = LoadProductsAsync();
     }
 
@@ -143,9 +168,53 @@ public partial class PosViewModel : ViewModelBase
         _ = RefreshTotalsAsync();
     }
     
+    private bool _isRevertingDiscount = false;
+
     partial void OnDiscountAmountChanged(decimal value)
     {
+        if (_isRevertingDiscount) return;
+
+        if (value > 0 && SubTotalAmount > 0 && value > SubTotalAmount * 0.05m)
+        {
+            if (_userService?.CurrentUser?.Role != "Admin")
+            {
+                _pendingAction = () => {
+                    _isRevertingDiscount = true;
+                    DiscountAmount = value; // Apply the authorized amount
+                    _isRevertingDiscount = false;
+                    _ = RefreshTotalsAsync();
+                };
+                
+                _isRevertingDiscount = true;
+                DiscountAmount = 0m; // Revert it until authorized
+                _isRevertingDiscount = false;
+
+                IsManagerAuthRequired = true;
+                ManagerAuthErrorMessage = string.Empty;
+                ManagerPassword = string.Empty;
+                return;
+            }
+        }
         _ = RefreshTotalsAsync();
+    }
+
+    partial void OnSelectedPaymentMethodChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsSplitPaymentSelected));
+        if (value == "Split")
+        {
+            CashPaymentAmount = TotalAmount;
+            CardPaymentAmount = 0m;
+        }
+    }
+
+    partial void OnCashPaymentAmountChanged(decimal value)
+    {
+        if (SelectedPaymentMethod == "Split")
+        {
+            CardPaymentAmount = TotalAmount - value;
+            if (CardPaymentAmount < 0) CardPaymentAmount = 0;
+        }
     }
 
     partial void OnPointsToRedeemChanged(decimal value)
@@ -213,6 +282,9 @@ public partial class PosViewModel : ViewModelBase
             TotalTaxAmount = TotalTaxAmount,
             DiscountAmount = DiscountAmount + PointsToRedeem + PromotionalSavings,
             PaymentMethod = SelectedPaymentMethod,
+            CashAmount = SelectedPaymentMethod == "Split" ? CashPaymentAmount : (SelectedPaymentMethod == "Cash" ? TotalAmount : 0),
+            CardAmount = SelectedPaymentMethod == "Split" ? CardPaymentAmount : (SelectedPaymentMethod == "Card" ? TotalAmount : 0),
+            Status = "Completed",
             OrderItems = CartItems.ToList(),
             CustomerId = SelectedCustomer?.Id,
             LoyaltyPointsEarned = SelectedCustomer != null ? pointsEarned : 0,
@@ -276,6 +348,146 @@ public partial class PosViewModel : ViewModelBase
         PointsToRedeem = 0m;
         PromotionalSavings = 0m;
         TotalTaxAmount = 0m;
+        CashPaymentAmount = 0m;
+        CardPaymentAmount = 0m;
         _ = RefreshTotalsAsync();
+    }
+
+    [RelayCommand]
+    private async Task RemoveItemAsync(OrderItem item)
+    {
+        if (item == null) return;
+        
+        if (_userService?.CurrentUser?.Role != "Admin")
+        {
+            _pendingAction = () => {
+                CartItems.Remove(item);
+                _ = RefreshTotalsAsync();
+            };
+            IsManagerAuthRequired = true;
+            ManagerAuthErrorMessage = string.Empty;
+            ManagerPassword = string.Empty;
+        }
+        else
+        {
+            CartItems.Remove(item);
+            _ = RefreshTotalsAsync();
+        }
+    }
+
+    private Action? _pendingAction;
+
+    [RelayCommand]
+    private void ClearCartWithAuth()
+    {
+        if (_userService?.CurrentUser?.Role != "Admin")
+        {
+            _pendingAction = () => ClearCart();
+            IsManagerAuthRequired = true;
+            ManagerAuthErrorMessage = string.Empty;
+            ManagerPassword = string.Empty;
+        }
+        else
+        {
+            ClearCart();
+        }
+    }
+
+    [RelayCommand]
+    private async Task ConfirmManagerAuthAsync()
+    {
+        if (_userService == null) return;
+
+        // In a real app we'd verify against a list of admins. For now, check if ANY admin has this password.
+        // As a shortcut, since we have AuthenticateAsync, let's just authenticate 'admin' user.
+        var admin = await _userService.AuthenticateAsync("admin", ManagerPassword);
+        if (admin != null && admin.Role == "Admin")
+        {
+            IsManagerAuthRequired = false;
+            _pendingAction?.Invoke();
+            _pendingAction = null;
+        }
+        else
+        {
+            ManagerAuthErrorMessage = "Invalid Manager Password";
+        }
+    }
+
+    [RelayCommand]
+    private void CancelManagerAuth()
+    {
+        IsManagerAuthRequired = false;
+        _pendingAction = null;
+    }
+
+    [RelayCommand]
+    private async Task HoldCartAsync()
+    {
+        if (!CartItems.Any() || _orderService == null) return;
+
+        var order = new Order
+        {
+            TotalAmount = TotalAmount,
+            TotalTaxAmount = TotalTaxAmount,
+            DiscountAmount = DiscountAmount + PromotionalSavings,
+            PaymentMethod = "Cash", // Will be decided on resume
+            Status = "Hold",
+            OrderItems = CartItems.ToList(),
+            CustomerId = SelectedCustomer?.Id
+        };
+
+        await _orderService.CreateOrderAsync(order);
+        ClearCart();
+    }
+
+    [RelayCommand]
+    private async Task ShowResumeCartAsync()
+    {
+        if (_orderService == null) return;
+        
+        // Fetch all orders with Status = "Hold"
+        var orders = await _orderService.GetAllOrdersAsync();
+        var holdOrders = orders.Where(o => o.Status == "Hold").ToList();
+        
+        HeldOrders = new ObservableCollection<Order>(holdOrders);
+        IsResumeOrderDialogVisible = true;
+    }
+
+    [RelayCommand]
+    private async Task ResumeOrderAsync(Order order)
+    {
+        if (order == null || _orderService == null) return;
+
+        ClearCart();
+        
+        foreach(var item in order.OrderItems)
+        {
+            CartItems.Add(item);
+        }
+
+        if (order.CustomerId.HasValue && _customerService != null)
+        {
+            // Fetch customer
+            var customers = await _customerService.GetAllCustomersAsync();
+            SelectedCustomer = customers.FirstOrDefault(c => c.Id == order.CustomerId.Value);
+            if (SelectedCustomer != null)
+            {
+                CustomerPhoneSearch = SelectedCustomer.PhoneNumber;
+            }
+        }
+
+        DiscountAmount = order.DiscountAmount - PromotionalSavings; // rough estimation since promo will recalc
+        _ = RefreshTotalsAsync();
+
+        IsResumeOrderDialogVisible = false;
+
+        order.Status = "Voided";
+        await _orderService.UpdateOrderAsync(order);
+    }
+    
+    [RelayCommand]
+    private void CancelResumeCart()
+    {
+        IsResumeOrderDialogVisible = false;
     }
 }

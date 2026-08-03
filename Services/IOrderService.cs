@@ -8,4 +8,5 @@ public interface IOrderService
 {
     Task<Order> CreateOrderAsync(Order order);
     Task<IEnumerable<Order>> GetAllOrdersAsync();
+    Task UpdateOrderAsync(Order order);
 }

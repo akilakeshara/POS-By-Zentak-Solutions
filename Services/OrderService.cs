@@ -3,6 +3,7 @@ using PosApp.Models;
 using System;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace PosApp.Services;
@@ -46,11 +47,18 @@ public class OrderService : IOrderService
         }
     }
 
-    public async Task<System.Collections.Generic.IEnumerable<Order>> GetAllOrdersAsync()
+    public async Task<IEnumerable<Order>> GetAllOrdersAsync()
     {
-        return await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.Include(_context.Orders, o => o.OrderItems)
+        return await _context.Orders
+            .Include(o => o.OrderItems)
             .ThenInclude(oi => oi.Product)
             .OrderByDescending(o => o.OrderDate)
             .ToListAsync();
+    }
+
+    public async Task UpdateOrderAsync(Order order)
+    {
+        _context.Orders.Update(order);
+        await _context.SaveChangesAsync();
     }
 }

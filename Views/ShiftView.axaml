@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PosApp.ViewModels"
+             x:Class="PosApp.Views.ShiftView"
+             x:DataType="vm:ShiftViewModel">
+    
+    <Grid Background="#1E1E2C" Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Shift &amp; Cash Management" FontSize="28" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+
+        <!-- Messages -->
+        <TextBlock Grid.Row="0" Text="{Binding ErrorMessage}" Foreground="#FF453A" Margin="0,40,0,0" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" HorizontalAlignment="Right"/>
+        <TextBlock Grid.Row="0" Text="{Binding SuccessMessage}" Foreground="#34C759" Margin="0,40,0,0" IsVisible="{Binding SuccessMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" HorizontalAlignment="Right"/>
+
+        <!-- Open Shift Panel -->
+        <Border Grid.Row="1" Background="#232332" CornerRadius="12" Padding="30" IsVisible="{Binding !HasActiveShift}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+            <StackPanel>
+                <TextBlock Text="Start New Shift" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                <TextBlock Text="Enter Opening Float (Cash in Drawer):" Foreground="#A0A0A0" Margin="0,0,0,10"/>
+                <NumericUpDown Value="{Binding OpeningFloat}" Minimum="0" Background="#1E1E2C" Foreground="#4DA8DA" BorderThickness="0" CornerRadius="6" FontSize="18" Padding="10" Margin="0,0,0,20"/>
+                <Button Content="Open Shift" Command="{Binding OpenShiftCommand}" Background="#007AFF" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="15" CornerRadius="8"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Active Shift Panel -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *" IsVisible="{Binding HasActiveShift}" Margin="0,20,0,0">
+            
+            <!-- Petty Cash -->
+            <Border Grid.Column="0" Background="#232332" CornerRadius="12" Padding="25" Margin="0,0,10,0" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Petty Cash (In/Out)" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+                    
+                    <TextBlock Text="Transaction Type:" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                    <ComboBox SelectedItem="{Binding TransactionType}" Background="#1E1E2C" Foreground="White" BorderThickness="0" CornerRadius="6" HorizontalAlignment="Stretch" Margin="0,0,0,15">
+                        <x:String>Pay In</x:String>
+                        <x:String>Pay Out</x:String>
+                    </ComboBox>
+
+                    <TextBlock Text="Amount:" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                    <NumericUpDown Value="{Binding TransactionAmount}" Minimum="0" Background="#1E1E2C" Foreground="White" BorderThickness="0" CornerRadius="6" FontSize="16" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Reason:" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding TransactionReason}" Background="#1E1E2C" Foreground="White" BorderThickness="0" CornerRadius="6" FontSize="16" Margin="0,0,0,20"/>
+
+                    <Button Content="Submit Transaction" Command="{Binding SubmitTransactionCommand}" Background="#3A3A4C" Foreground="White" FontWeight="Bold" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="15" CornerRadius="8"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Close Shift / Z-Read -->
+            <Border Grid.Column="1" Background="#232332" CornerRadius="12" Padding="25" Margin="10,0,0,0" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Close Shift (Z-Report)" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+                    
+                    <TextBlock Text="{Binding ActiveShift.StartTime, StringFormat='Started At: {0:g}'}" Foreground="#4DA8DA" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Enter Actual Cash in Drawer:" Foreground="#A0A0A0" Margin="0,0,0,10"/>
+                    <NumericUpDown Value="{Binding ActualCashAmount}" Minimum="0" Background="#1E1E2C" Foreground="#FFC107" BorderThickness="0" CornerRadius="6" FontSize="20" Padding="10" Margin="0,0,0,20"/>
+
+                    <Button Content="Close Shift &amp; Reconcile" Command="{Binding CloseShiftCommand}" Background="#FF453A" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="15" CornerRadius="8"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

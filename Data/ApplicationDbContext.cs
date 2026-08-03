@@ -21,6 +21,10 @@ public class ApplicationDbContext : DbContext
     public DbSet<Tax> Taxes { get; set; }
     public DbSet<ProductTax> ProductTaxes { get; set; }
     public DbSet<Promotion> Promotions { get; set; }
+    public DbSet<ReturnOrder> ReturnOrders { get; set; }
+    public DbSet<ReturnOrderItem> ReturnOrderItems { get; set; }
+    public DbSet<Shift> Shifts { get; set; }
+    public DbSet<CashTransaction> CashTransactions { get; set; }
     public string DbPath { get; }
 
     public ApplicationDbContext()

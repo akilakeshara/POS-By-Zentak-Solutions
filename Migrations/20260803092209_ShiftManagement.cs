@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PosApp.Migrations
 {
     /// <inheritdoc />
-    public partial class AdvancedPricing : Migration
+    public partial class ShiftManagement : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -55,6 +55,9 @@ namespace PosApp.Migrations
                     TotalTaxAmount = table.Column<decimal>(type: "TEXT", nullable: false),
                     DiscountAmount = table.Column<decimal>(type: "TEXT", nullable: false),
                     PaymentMethod = table.Column<string>(type: "TEXT", nullable: false),
+                    CashAmount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    CardAmount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    Status = table.Column<string>(type: "TEXT", nullable: false),
                     CustomerId = table.Column<int>(type: "INTEGER", nullable: true),
                     LoyaltyPointsEarned = table.Column<decimal>(type: "TEXT", nullable: false),
                     LoyaltyPointsUsed = table.Column<decimal>(type: "TEXT", nullable: false)
@@ -140,6 +143,29 @@ namespace PosApp.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "ReturnOrders",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ReturnDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    OriginalOrderId = table.Column<int>(type: "INTEGER", nullable: false),
+                    TotalRefundAmount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    Reason = table.Column<string>(type: "TEXT", nullable: false),
+                    ProcessedByUserId = table.Column<int>(type: "INTEGER", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ReturnOrders", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ReturnOrders_Orders_OriginalOrderId",
+                        column: x => x.OriginalOrderId,
+                        principalTable: "Orders",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "PurchaseOrders",
                 columns: table => new
                 {
@@ -157,6 +183,31 @@ namespace PosApp.Migrations
                         name: "FK_PurchaseOrders_Suppliers_SupplierId",
                         column: x => x.SupplierId,
                         principalTable: "Suppliers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Shifts",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    UserId = table.Column<int>(type: "INTEGER", nullable: false),
+                    StartTime = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    EndTime = table.Column<DateTime>(type: "TEXT", nullable: true),
+                    OpeningFloat = table.Column<decimal>(type: "TEXT", nullable: false),
+                    ExpectedCashAmount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    ActualCashAmount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    Status = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Shifts", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Shifts_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -266,6 +317,34 @@ namespace PosApp.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "ReturnOrderItems",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ReturnOrderId = table.Column<int>(type: "INTEGER", nullable: false),
+                    ProductId = table.Column<int>(type: "INTEGER", nullable: false),
+                    QuantityReturned = table.Column<decimal>(type: "TEXT", nullable: false),
+                    RefundAmount = table.Column<decimal>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ReturnOrderItems", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ReturnOrderItems_Products_ProductId",
+                        column: x => x.ProductId,
+                        principalTable: "Products",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_ReturnOrderItems_ReturnOrders_ReturnOrderId",
+                        column: x => x.ReturnOrderId,
+                        principalTable: "ReturnOrders",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "PurchaseOrderItems",
                 columns: table => new
                 {
@@ -289,6 +368,29 @@ namespace PosApp.Migrations
                         name: "FK_PurchaseOrderItems_PurchaseOrders_PurchaseOrderId",
                         column: x => x.PurchaseOrderId,
                         principalTable: "PurchaseOrders",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CashTransactions",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ShiftId = table.Column<int>(type: "INTEGER", nullable: false),
+                    Type = table.Column<string>(type: "TEXT", nullable: false),
+                    Amount = table.Column<decimal>(type: "TEXT", nullable: false),
+                    Reason = table.Column<string>(type: "TEXT", nullable: false),
+                    Timestamp = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CashTransactions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CashTransactions_Shifts_ShiftId",
+                        column: x => x.ShiftId,
+                        principalTable: "Shifts",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -491,6 +593,11 @@ namespace PosApp.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_CashTransactions_ShiftId",
+                table: "CashTransactions",
+                column: "ShiftId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Customers_PhoneNumber",
                 table: "Customers",
                 column: "PhoneNumber",
@@ -551,11 +658,34 @@ namespace PosApp.Migrations
                 name: "IX_PurchaseOrders_SupplierId",
                 table: "PurchaseOrders",
                 column: "SupplierId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrderItems_ProductId",
+                table: "ReturnOrderItems",
+                column: "ProductId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrderItems_ReturnOrderId",
+                table: "ReturnOrderItems",
+                column: "ReturnOrderId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReturnOrders_OriginalOrderId",
+                table: "ReturnOrders",
+                column: "OriginalOrderId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Shifts_UserId",
+                table: "Shifts",
+                column: "UserId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "CashTransactions");
+
             migrationBuilder.DropTable(
                 name: "Customers");
 
@@ -575,25 +705,34 @@ namespace PosApp.Migrations
                 name: "PurchaseOrderItems");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "ReturnOrderItems");
 
             migrationBuilder.DropTable(
-                name: "Orders");
+                name: "Shifts");
 
             migrationBuilder.DropTable(
                 name: "Taxes");
 
             migrationBuilder.DropTable(
+                name: "PurchaseOrders");
+
+            migrationBuilder.DropTable(
                 name: "Products");
 
             migrationBuilder.DropTable(
-                name: "PurchaseOrders");
+                name: "ReturnOrders");
+
+            migrationBuilder.DropTable(
+                name: "Users");
+
+            migrationBuilder.DropTable(
+                name: "Suppliers");
 
             migrationBuilder.DropTable(
                 name: "Categories");
 
             migrationBuilder.DropTable(
-                name: "Suppliers");
+                name: "Orders");
         }
     }
 }

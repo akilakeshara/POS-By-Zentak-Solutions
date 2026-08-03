@@ -155,6 +155,16 @@
                             <TextBlock Grid.Column="0" Text="Pay With:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
                             <ComboBox Grid.Column="1" ItemsSource="{Binding PaymentMethods}" SelectedItem="{Binding SelectedPaymentMethod}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" HorizontalAlignment="Right" Width="100"/>
                         </Grid>
+                        <StackPanel IsVisible="{Binding IsSplitPaymentSelected}">
+                            <Grid ColumnDefinitions="*, *" Margin="0,0,0,10">
+                                <TextBlock Grid.Column="0" Text="Cash Amount:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
+                                <NumericUpDown Grid.Column="1" Value="{Binding CashPaymentAmount}" Minimum="0" Background="#1E1E2C" Foreground="#FFFFFF" BorderThickness="0" CornerRadius="6" HorizontalAlignment="Right" Width="100"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="*, *" Margin="0,0,0,15">
+                                <TextBlock Grid.Column="0" Text="Card Amount:" FontSize="16" Foreground="#A0A0A0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding CardPaymentAmount, StringFormat='{}{0:C}'}" FontSize="16" Foreground="#E0E0E0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </StackPanel>
                         <Border BorderBrush="#353545" BorderThickness="0,1,0,0" Margin="0,0,0,15" Padding="0,15,0,0">
                             <Grid ColumnDefinitions="*, *">
                                 <TextBlock Grid.Column="0" Text="Total:" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF"/>
@@ -170,10 +180,58 @@
                             </Button.Background>
                             <TextBlock Text="Checkout" FontWeight="Bold" FontSize="18"/>
                         </Button>
-                        <Button Content="Clear Cart" Command="{Binding ClearCartCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="Transparent" Foreground="#FF453A" FontWeight="Medium" FontSize="15" CornerRadius="8"/>
+                        <Grid ColumnDefinitions="*, *" Margin="0,0,0,15">
+                            <Button Grid.Column="0" Content="Hold Cart" Command="{Binding HoldCartCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#3A3A4C" Foreground="White" Margin="0,0,5,0" CornerRadius="6"/>
+                            <Button Grid.Column="1" Content="Resume" Command="{Binding ShowResumeCartCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#3A3A4C" Foreground="White" Margin="5,0,0,0" CornerRadius="6"/>
+                        </Grid>
+                        <Button Content="Clear Cart" Command="{Binding ClearCartWithAuthCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="Transparent" Foreground="#FF453A" FontWeight="Medium" FontSize="15" CornerRadius="8"/>
                     </StackPanel>
                 </Border>
             </Grid>
         </Border>
+
+        <!-- Manager Auth Overlay -->
+        <Border Background="#99000000" IsVisible="{Binding IsManagerAuthRequired}" ZIndex="100">
+            <Border Background="#232332" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="12" Padding="25">
+                <StackPanel>
+                    <TextBlock Text="Manager Authorization" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                    <TextBlock Text="This action requires an Admin password." Foreground="#A0A0A0" TextWrapping="Wrap" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+                    <TextBox Text="{Binding ManagerPassword}" PasswordChar="•" PlaceholderText="Enter Password" Background="#1E1E2C" Foreground="White" BorderThickness="0" CornerRadius="6" Padding="10" Margin="0,0,0,10"/>
+                    <TextBlock Text="{Binding ManagerAuthErrorMessage}" Foreground="#FF453A" IsVisible="{Binding ManagerAuthErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                    <Grid ColumnDefinitions="*, *">
+                        <Button Grid.Column="0" Content="Cancel" Command="{Binding CancelManagerAuthCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#3A3A4C" Foreground="White" Margin="0,0,5,0" CornerRadius="6"/>
+                        <Button Grid.Column="1" Content="Authorize" Command="{Binding ConfirmManagerAuthCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007AFF" Foreground="White" Margin="5,0,0,0" CornerRadius="6"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- Resume Cart Overlay -->
+        <Border Background="#99000000" IsVisible="{Binding IsResumeOrderDialogVisible}" ZIndex="100">
+            <Border Background="#232332" Width="500" Height="400" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="12" Padding="25">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <TextBlock Grid.Row="0" Text="Resume Held Cart" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,0,0,15"/>
+                    
+                    <ListBox Grid.Row="1" ItemsSource="{Binding HeldOrders}" Background="Transparent" Margin="0,0,0,15">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E1E2C" CornerRadius="8" Padding="15" Margin="0,0,0,10">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding OrderDate, StringFormat='{}{0:g}'}" Foreground="White" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding TotalAmount, StringFormat='Total: {0:C}'}" Foreground="#4DA8DA" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="Resume" Command="{Binding $parent[UserControl].((vm:PosViewModel)DataContext).ResumeOrderCommand}" CommandParameter="{Binding}" Background="#34C759" Foreground="White" CornerRadius="6" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Grid.Row="2" Content="Close" Command="{Binding CancelResumeCartCommand}" HorizontalAlignment="Right" Background="#3A3A4C" Foreground="White" CornerRadius="6" Padding="20,10"/>
+                </Grid>
+            </Border>
+        </Border>
+
     </Grid>
 </UserControl>
