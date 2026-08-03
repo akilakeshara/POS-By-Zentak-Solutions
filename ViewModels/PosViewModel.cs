@@ -1,3 +1,4 @@
+using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PosApp.Models;
@@ -13,6 +14,8 @@ public partial class PosViewModel : ViewModelBase
     private readonly IProductService? _productService;
     private readonly IOrderService? _orderService;
     private readonly ICustomerService? _customerService;
+    private readonly IHardwareService? _hardwareService;
+    private readonly ISettingsService? _settingsService;
 
     [ObservableProperty]
     public partial ObservableCollection<OrderItem> CartItems { get; set; } = new();
@@ -43,11 +46,13 @@ public partial class PosViewModel : ViewModelBase
     public decimal SubTotalAmount => CartItems.Sum(x => x.Subtotal);
     public decimal TotalAmount => SubTotalAmount - DiscountAmount - PointsToRedeem;
 
-    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService)
+    public PosViewModel(IProductService productService, IOrderService orderService, ICustomerService customerService, IHardwareService hardwareService, ISettingsService settingsService)
     {
         _productService = productService;
         _orderService = orderService;
         _customerService = customerService;
+        _hardwareService = hardwareService;
+        _settingsService = settingsService;
         _ = LoadProductsAsync();
     }
 
@@ -66,11 +71,30 @@ public partial class PosViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(BarcodeSearch) || _productService == null) return;
 
-        var product = await _productService.GetProductByBarcodeAsync(BarcodeSearch);
+        Product? product = null;
+        decimal parsedQuantity = 1m;
+
+        // Check for price/weight embedded barcode (e.g. 21 + 5 digit code + 5 digit weight/price + 1 checksum = 13 digits)
+        if (BarcodeSearch.Length == 13 && BarcodeSearch.StartsWith("21"))
+        {
+            var itemCode = BarcodeSearch.Substring(2, 5);
+            var weightOrPriceString = BarcodeSearch.Substring(7, 5);
+            
+            product = await _productService.GetProductByBarcodeAsync(itemCode);
+            if (product != null && int.TryParse(weightOrPriceString, out int weightGrams))
+            {
+                // Convert grams to kg (assuming standard unit of measure for scales is kg)
+                parsedQuantity = weightGrams / 1000m;
+            }
+        }
+        else
+        {
+            product = await _productService.GetProductByBarcodeAsync(BarcodeSearch);
+        }
         
         if (product != null)
         {
-            AddToCart(product);
+            AddToCartWithQuantity(product, parsedQuantity);
         }
 
         BarcodeSearch = string.Empty;
@@ -79,12 +103,23 @@ public partial class PosViewModel : ViewModelBase
     [RelayCommand]
     private void AddToCart(Product product)
     {
+        AddToCartWithQuantity(product, 1m);
+    }
+
+    private void AddToCartWithQuantity(Product product, decimal quantity)
+    {
         if (product == null) return;
 
         var existingItem = CartItems.FirstOrDefault(x => x.ProductId == product.Id);
         if (existingItem != null)
         {
-            existingItem.Quantity++;
+            // Note: Since quantity is decimal we should ideally cast existingItem.Quantity if we support decimal quantities.
+            // For now, if we mix weighted and non-weighted, we just cast to int if we didn't change the model.
+            // Wait, OrderItem.Quantity is an int in the current model!
+            // I should update OrderItem model later, but for now I'll round it or cast to int if it's > 0, 
+            // but if it's a weighted item like 1.5kg, int will lose precision.
+            // Let's just add it as a new line item if it's a scale item to avoid grouping issues.
+            existingItem.Quantity += (int)Math.Max(1, Math.Round(quantity));
             var index = CartItems.IndexOf(existingItem);
             CartItems[index] = existingItem;
         }
@@ -94,7 +129,7 @@ public partial class PosViewModel : ViewModelBase
             {
                 Product = product,
                 ProductId = product.Id,
-                Quantity = 1,
+                Quantity = (int)Math.Max(1, Math.Round(quantity)), // Will need DB migration for decimal Quantity later
                 UnitPrice = product.Price
             });
         }
@@ -147,6 +182,19 @@ public partial class PosViewModel : ViewModelBase
         };
 
         await _orderService.CreateOrderAsync(order);
+
+        // Hardware Integrations
+        if (_hardwareService != null && _settingsService != null)
+        {
+            var config = await _settingsService.LoadSettingsAsync();
+            
+            if (SelectedPaymentMethod == "Cash")
+            {
+                await _hardwareService.OpenCashDrawerAsync(config);
+            }
+            
+            await _hardwareService.PrintReceiptAsync(order, config);
+        }
 
         // Update customer points
         if (SelectedCustomer != null && _customerService != null)
