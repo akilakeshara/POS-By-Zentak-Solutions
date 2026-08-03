@@ -48,6 +48,7 @@ public partial class App : Application
         services.AddSingleton<ISettingsService, SettingsService>();
         services.AddSingleton<IUserService, UserService>();
         services.AddSingleton<ICustomerService, CustomerService>();
+        services.AddSingleton<IHardwareService, HardwareService>();
 
         // ViewModels
         services.AddTransient<MainViewModel>();

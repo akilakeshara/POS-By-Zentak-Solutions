@@ -42,6 +42,33 @@
                     </StackPanel>
                 </Border>
 
+                <!-- Hardware Configuration Section -->
+                <Border Background="#232332" CornerRadius="12" Padding="25" BoxShadow="0 8 20 0 #15000000">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Hardware Configuration" FontSize="20" FontWeight="SemiBold" Foreground="#4DA8DA" Margin="0,0,0,10"/>
+                        
+                        <StackPanel Orientation="Horizontal" Spacing="15">
+                            <CheckBox IsChecked="{Binding Config.IsPrinterEnabled}" Content="Enable ESC/POS Printer" Foreground="#E0E0E0" />
+                        </StackPanel>
+                        
+                        <StackPanel IsVisible="{Binding Config.IsPrinterEnabled}">
+                            <TextBlock Text="Printer Port (IP:Port or COM Port)" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Config.PrinterPort}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="12" FontSize="16"/>
+                        </StackPanel>
+
+                        <Border Height="1" Background="#3A3A4C" Margin="0,10" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="15">
+                            <CheckBox IsChecked="{Binding Config.IsScaleEnabled}" Content="Enable Weighing Scale" Foreground="#E0E0E0" />
+                        </StackPanel>
+                        
+                        <StackPanel IsVisible="{Binding Config.IsScaleEnabled}">
+                            <TextBlock Text="Scale Port (COM Port)" Foreground="#A0A0A0" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding Config.ScalePort}" Background="#1E1E2C" BorderThickness="0" CornerRadius="6" Padding="12" FontSize="16"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <!-- Data Management Section -->
                 <Border Background="#232332" CornerRadius="12" Padding="25" BoxShadow="0 8 20 0 #15000000">
                     <StackPanel Spacing="15">
