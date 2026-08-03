@@ -170,8 +170,8 @@ namespace PosApp.Migrations
                     b.Property<int>("ProductId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("INTEGER");
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("TEXT");
@@ -198,6 +198,9 @@ namespace PosApp.Migrations
                     b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<decimal>("CostPrice")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
@@ -211,8 +214,12 @@ namespace PosApp.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("StockQuantity")
-                        .HasColumnType("INTEGER");
+                    b.Property<decimal>("StockQuantity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UnitOfMeasure")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -229,1351 +236,1754 @@ namespace PosApp.Migrations
                             Id = 1,
                             Barcode = "1001",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Keells Samba 5kg",
                             Price = 1150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 2,
                             Barcode = "1002",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Araliya Nadu 5kg",
                             Price = 1050m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 3,
                             Barcode = "1003",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Nipuna Keeri Samba 5kg",
                             Price = 1450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 4,
                             Barcode = "1004",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Crysbro Red Kekulu 5kg",
                             Price = 950m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 5,
                             Barcode = "1005",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "White Kekulu 1kg (Loose)",
                             Price = 190m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 6,
                             Barcode = "1006",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Basmati Rice 1kg",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 7,
                             Barcode = "1007",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Kurakkan Flour 400g",
                             Price = 280m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 8,
                             Barcode = "1008",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Prima Wheat Flour 1kg",
                             Price = 220m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 9,
                             Barcode = "1009",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Mung Beans 500g",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 10,
                             Barcode = "1010",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Cowpea 500g",
                             Price = 380m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 11,
                             Barcode = "1011",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Dhal (Lentils) 1kg",
                             Price = 320m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 12,
                             Barcode = "1012",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Chickpeas (Kadala) 500g",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 13,
                             Barcode = "1013",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Sago (Saw) 250g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 14,
                             Barcode = "1014",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Oats 400g",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 15,
                             Barcode = "1015",
                             CategoryId = 1,
+                            CostPrice = 0m,
                             Name = "Corn Flour 100g",
                             Price = 80m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 16,
                             Barcode = "1016",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Wijaya Chilli Powder 100g",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 17,
                             Barcode = "1017",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Wijaya Curry Powder 100g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 18,
                             Barcode = "1018",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Wijaya Roasted Curry Powder 100g",
                             Price = 160m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 19,
                             Barcode = "1019",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Turmeric Powder (Kaha) 50g",
                             Price = 80m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 20,
                             Barcode = "1020",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Pepper Powder (Gammiris) 50g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 21,
                             Barcode = "1021",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Mustard Seeds (Aba) 50g",
                             Price = 60m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 22,
                             Barcode = "1022",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Cumin Seeds (Suduru) 50g",
                             Price = 90m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 23,
                             Barcode = "1023",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Coriander Powder (Kottamalli) 100g",
                             Price = 140m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 24,
                             Barcode = "1024",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Cinnamon Sticks (Kurundu) 50g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 25,
                             Barcode = "1025",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Cardamom (Enasal) 20g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 26,
                             Barcode = "1026",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Cloves (Karabu Nati) 20g",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 27,
                             Barcode = "1027",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Salt Packet 400g",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 28,
                             Barcode = "1028",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Maliban Sugar 1kg",
                             Price = 310m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 29,
                             Barcode = "1029",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "MD Tomato Sauce 400g",
                             Price = 420m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 30,
                             Barcode = "1030",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Maggi Chilli Sauce 400g",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 31,
                             Barcode = "1031",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Knorr Chicken Cubes (2s)",
                             Price = 60m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 32,
                             Barcode = "1032",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Knorr Maldive Fish Cubes (2s)",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 33,
                             Barcode = "1033",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Soya Sauce 200ml",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 34,
                             Barcode = "1034",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Vinegar 350ml",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 35,
                             Barcode = "1035",
                             CategoryId = 2,
+                            CostPrice = 0m,
                             Name = "Marmite 100g",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 36,
                             Barcode = "1036",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Highland Milk Powder 400g",
                             Price = 1120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 37,
                             Barcode = "1037",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Raththi Milk Powder 400g",
                             Price = 1150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 38,
                             Barcode = "1038",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Anchor Milk Powder 400g",
                             Price = 1200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 39,
                             Barcode = "1039",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Pelwatte Milk Powder 400g",
                             Price = 1100m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 40,
                             Barcode = "1040",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Highland Fresh Milk 1L",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 41,
                             Barcode = "1041",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Kotmale Fresh Milk 1L",
                             Price = 480m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 42,
                             Barcode = "1042",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Highland Yoghurt 80g",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 43,
                             Barcode = "1043",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Kotmale Yoghurt 80g",
                             Price = 75m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 44,
                             Barcode = "1044",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Newdale Yoghurt 80g",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 45,
                             Barcode = "1045",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Astra Margarine 250g",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 46,
                             Barcode = "1046",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Meadow Lea Margarine 250g",
                             Price = 430m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 47,
                             Barcode = "1047",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Happy Cow Cheese (8 Portions)",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 48,
                             Barcode = "1048",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Kotmale Cheese Wedges",
                             Price = 750m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 49,
                             Barcode = "1049",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "Brown Eggs (10 Pack)",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 50,
                             Barcode = "1050",
                             CategoryId = 3,
+                            CostPrice = 0m,
                             Name = "White Eggs (10 Pack)",
                             Price = 600m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 51,
                             Barcode = "1051",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Maliban Lemon Puff 200g",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 52,
                             Barcode = "1052",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Munchee Super Cream Cracker 190g",
                             Price = 160m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 53,
                             Barcode = "1053",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Maliban Marie 80g",
                             Price = 80m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 54,
                             Barcode = "1054",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Munchee Hawaiian Cookie 200g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 55,
                             Barcode = "1055",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Munchee Chocolate Biscuit 100g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 56,
                             Barcode = "1056",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Maliban Gold Marie 300g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 57,
                             Barcode = "1057",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Munchee Tikiri Marie 80g",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 58,
                             Barcode = "1058",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Maliban Kome 40g",
                             Price = 50m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 59,
                             Barcode = "1059",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Ritzbury Chocolate 50g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 60,
                             Barcode = "1060",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Kandos Chocolate 50g",
                             Price = 140m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 61,
                             Barcode = "1061",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Ritzbury Pebbles 40g",
                             Price = 80m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 62,
                             Barcode = "1062",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Tipper (Onion) 50g",
                             Price = 60m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 63,
                             Barcode = "1063",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Tipper (Chilli) 50g",
                             Price = 60m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 64,
                             Barcode = "1064",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Cassava Chips 100g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 65,
                             Barcode = "1065",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Mixture (Murukku) 200g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 66,
                             Barcode = "1066",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Sunquick Jelly 40g",
                             Price = 70m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 67,
                             Barcode = "1067",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Kist Jelly 100g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 68,
                             Barcode = "1068",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Mentos Roll",
                             Price = 100m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 69,
                             Barcode = "1069",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Chupa Chups Lollypop",
                             Price = 30m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 70,
                             Barcode = "1070",
                             CategoryId = 4,
+                            CostPrice = 0m,
                             Name = "Tiktak 18g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 71,
                             Barcode = "1071",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Dilmah Tea Box 200g",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 72,
                             Barcode = "1072",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Lipton Ceylonta 200g",
                             Price = 420m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 73,
                             Barcode = "1073",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Watawala Tea 200g",
                             Price = 430m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 74,
                             Barcode = "1074",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "BOPF Loose Tea 100g",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 75,
                             Barcode = "1075",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Nescafe Classic 50g",
                             Price = 750m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 76,
                             Barcode = "1076",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Milo Powder 400g",
                             Price = 950m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 77,
                             Barcode = "1077",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Nestomalt 400g",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 78,
                             Barcode = "1078",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Viva 400g",
                             Price = 800m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 79,
                             Barcode = "1079",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Coca Cola 1.5L",
                             Price = 480m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 80,
                             Barcode = "1080",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Sprite 1.5L",
                             Price = 480m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 81,
                             Barcode = "1081",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "EGB (Elephant House) 1.5L",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 82,
                             Barcode = "1082",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Cream Soda (Elephant House) 1.5L",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 83,
                             Barcode = "1083",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Sunquick Orange 330ml",
                             Price = 950m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 84,
                             Barcode = "1084",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Kist Nectar 1L",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 85,
                             Barcode = "1085",
                             CategoryId = 5,
+                            CostPrice = 0m,
                             Name = "Highland Chocolate Milk 200ml",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 86,
                             Barcode = "1086",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Signal Toothpaste 120g",
                             Price = 220m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 87,
                             Barcode = "1087",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Clogard Toothpaste 120g",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 88,
                             Barcode = "1088",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Supirivicky 70g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 89,
                             Barcode = "1089",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Lifebuoy Soap 100g",
                             Price = 130m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 90,
                             Barcode = "1090",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Sunlight Soap 100g",
                             Price = 110m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 91,
                             Barcode = "1091",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Lux Soap 100g",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 92,
                             Barcode = "1092",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Baby Cheramy Soap 100g",
                             Price = 160m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 93,
                             Barcode = "1093",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Kohomba Soap 90g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 94,
                             Barcode = "1094",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Sunsilk Shampoo 180ml",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 95,
                             Barcode = "1095",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Clear Anti-Dandruff 180ml",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 96,
                             Barcode = "1096",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Lifebuoy Shampoo 90ml",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 97,
                             Barcode = "1097",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Kumarika Hair Oil 100ml",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 98,
                             Barcode = "1098",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Fair & Lovely Cream 25g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 99,
                             Barcode = "1099",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Ponds Face Wash 50g",
                             Price = 300m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 100,
                             Barcode = "1100",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Gillette Razor (Blue II)",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 101,
                             Barcode = "1101",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Eva Sanitary Napkins (10s)",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 102,
                             Barcode = "1102",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Fems Sanitary Napkins (10s)",
                             Price = 220m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 103,
                             Barcode = "1103",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Baby Cheramy Cologne 100ml",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 104,
                             Barcode = "1104",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Pears Baby Powder 100g",
                             Price = 280m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 105,
                             Barcode = "1105",
                             CategoryId = 6,
+                            CostPrice = 0m,
                             Name = "Dettol Plaster (5s)",
                             Price = 100m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 106,
                             Barcode = "1106",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Sunlight Washing Powder 1kg",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 107,
                             Barcode = "1107",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Surf Excel 1kg",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 108,
                             Barcode = "1108",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Diva Washing Powder 1kg",
                             Price = 600m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 109,
                             Barcode = "1109",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Vim Dishwash Liquid 250ml",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 110,
                             Barcode = "1110",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Vim Dishwash Bar 300g",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 111,
                             Barcode = "1111",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Harpic Toilet Cleaner 500ml",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 112,
                             Barcode = "1112",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Lysol Floor Cleaner 500ml",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 113,
                             Barcode = "1113",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Mortein Mosquito Coil",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 114,
                             Barcode = "1114",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Ninja Mosquito Coil",
                             Price = 220m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 115,
                             Barcode = "1115",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Dettol Antiseptic Liquid 100ml",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 116,
                             Barcode = "1116",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Flora Tissues (100 Pulls)",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 117,
                             Barcode = "1117",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Flora Toilet Roll",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 118,
                             Barcode = "1118",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Garbage Bags (Large, 10s)",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 119,
                             Barcode = "1119",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Matches (Gini Kuru) Pack",
                             Price = 15m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 120,
                             Barcode = "1120",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Candles (5 Pack)",
                             Price = 150m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 121,
                             Barcode = "1121",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Scouring Pad (Sponge)",
                             Price = 100m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 122,
                             Barcode = "1122",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Broom (Idala)",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 123,
                             Barcode = "1123",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Mop Head",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 124,
                             Barcode = "1124",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Shopping Bags (100s)",
                             Price = 400m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 125,
                             Barcode = "1125",
                             CategoryId = 7,
+                            CostPrice = 0m,
                             Name = "Aluminium Foil Roll",
                             Price = 750m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 126,
                             Barcode = "1126",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Big Onion 1kg",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 127,
                             Barcode = "1127",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Red Onion 1kg",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 128,
                             Barcode = "1128",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Potatoes (Ala) 1kg",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 129,
                             Barcode = "1129",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Garlic (Sudulunu) 500g",
                             Price = 750m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 130,
                             Barcode = "1130",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Lime (Dehi) 250g",
                             Price = 300m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 131,
                             Barcode = "1131",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Green Chilli (Amu Miris) 250g",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 132,
                             Barcode = "1132",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Tomatoes 500g",
                             Price = 250m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 133,
                             Barcode = "1133",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Carrot 500g",
                             Price = 350m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 134,
                             Barcode = "1134",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Banana (Kolikuttu) 1kg",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 135,
                             Barcode = "1135",
                             CategoryId = 8,
+                            CostPrice = 0m,
                             Name = "Papaya 1kg",
                             Price = 200m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 136,
                             Barcode = "1136",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Captain Salmon (Tin Fish) 425g",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 137,
                             Barcode = "1137",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Highland Canned Fish 425g",
                             Price = 750m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 138,
                             Barcode = "1138",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Kist Jam (Mixed Fruit) 500g",
                             Price = 650m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 139,
                             Barcode = "1139",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "MD Strawberry Jam 300g",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 140,
                             Barcode = "1140",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Prima Kottu Mee (Chicken) 80g",
                             Price = 120m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 141,
                             Barcode = "1141",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Maggi 2-Minute Noodles 75g",
                             Price = 110m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 142,
                             Barcode = "1142",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Kist Baked Beans 400g",
                             Price = 600m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 143,
                             Barcode = "1143",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Canned Button Mushrooms",
                             Price = 550m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 144,
                             Barcode = "1144",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Sweet Corn Tin 400g",
                             Price = 450m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 145,
                             Barcode = "1145",
                             CategoryId = 9,
+                            CostPrice = 0m,
                             Name = "Coconut Milk Powder (Maggi) 300g",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 146,
                             Barcode = "1146",
                             CategoryId = 10,
+                            CostPrice = 0m,
                             Name = "Sliced Bread (Roast)",
                             Price = 180m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 147,
                             Barcode = "1147",
                             CategoryId = 10,
+                            CostPrice = 0m,
                             Name = "Sliced Bread (Soft)",
                             Price = 190m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 148,
                             Barcode = "1148",
                             CategoryId = 10,
+                            CostPrice = 0m,
                             Name = "Fish Bun (Malu Paan)",
                             Price = 100m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 149,
                             Barcode = "1149",
                             CategoryId = 10,
+                            CostPrice = 0m,
                             Name = "Tea Bun (Kimbula)",
                             Price = 90m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         },
                         new
                         {
                             Id = 150,
                             Barcode = "1150",
                             CategoryId = 10,
+                            CostPrice = 0m,
                             Name = "Butter Cake 500g",
                             Price = 850m,
-                            StockQuantity = 100
+                            StockQuantity = 100m,
+                            UnitOfMeasure = "Pcs"
                         });
+                });
+
+            modelBuilder.Entity("PosApp.Models.ProductBatch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BatchNumber")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ExpiryDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductBatches");
+                });
+
+            modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SupplierId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SupplierId");
+
+                    b.ToTable("PurchaseOrders");
+                });
+
+            modelBuilder.Entity("PosApp.Models.PurchaseOrderItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("CostPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PurchaseOrderId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.ToTable("PurchaseOrderItems");
+                });
+
+            modelBuilder.Entity("PosApp.Models.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ContactNumber")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Suppliers");
                 });
 
             modelBuilder.Entity("PosApp.Models.User", b =>
@@ -1638,6 +2048,47 @@ namespace PosApp.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("PosApp.Models.ProductBatch", b =>
+                {
+                    b.HasOne("PosApp.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
+                {
+                    b.HasOne("PosApp.Models.Supplier", "Supplier")
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("PosApp.Models.PurchaseOrderItem", b =>
+                {
+                    b.HasOne("PosApp.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PosApp.Models.PurchaseOrder", "PurchaseOrder")
+                        .WithMany("Items")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("PurchaseOrder");
+                });
+
             modelBuilder.Entity("PosApp.Models.Category", b =>
                 {
                     b.Navigation("Products");
@@ -1646,6 +2097,11 @@ namespace PosApp.Migrations
             modelBuilder.Entity("PosApp.Models.Order", b =>
                 {
                     b.Navigation("OrderItems");
+                });
+
+            modelBuilder.Entity("PosApp.Models.PurchaseOrder", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }
